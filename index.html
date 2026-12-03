@@ -80,7 +80,13 @@ h3{font:500 1.02rem/1.35 var(--titulo);letter-spacing:-.01em}
 .franja-cinta i{flex:none;width:4px;height:4px;border-radius:50%;background:var(--humo)}
 .franja:hover .franja-cinta{animation-play-state:paused}
 @keyframes cinta{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.franja-cinta{animation:none}}
+/* 2 dic (eligió negro y oro): cinta negra, texto y puntos dorados y un brillo dorado que pasa cada 5 s */
+.franja{background:#0B0B0B;color:#E3C37A;border-bottom:1px solid #B8933F}
+.franja-cinta{position:relative;z-index:1}
+.franja-cinta i{background:#B8933F}
+.franja::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(240,213,140,.35) 50%,transparent 60%);transform:translateX(-100%);animation:brillo 5s ease-in-out infinite}
+@keyframes brillo{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.franja-cinta{animation:none}.franja::after{animation:none;display:none}}
 body{padding-top:36px}
 html{scroll-padding-top:110px}
 .nav{top:36px}
@@ -272,6 +278,50 @@ html{scroll-padding-top:110px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
 }
+
+/* 2 dic: página más corta. Caminos, dos planes lado a lado y protocolos con su color */
+.caminos{display:grid;gap:12px;margin-top:32px}
+.caminos a{position:relative;display:block;height:100%;padding:22px 52px 22px 22px;border:1px solid var(--linea);border-radius:8px;background:#141414;text-decoration:none;transition:border-color .2s}
+.caminos a:hover{border-color:var(--blanco)}
+.caminos h3{margin-top:8px}
+.desde{display:block;margin-top:12px;font-size:.9rem;color:var(--humo)}
+.desde b{font:500 1.1rem/1 var(--titulo);color:var(--blanco)}
+.ir{position:absolute;right:22px;top:50%;transform:translateY(-50%);font:300 1.4rem/1 var(--titulo)}
+.coach .cambio{margin:0}
+.certs-cortas{display:grid;gap:8px;margin-top:22px}
+.certs-cortas li{padding:10px 14px;border:1px solid var(--linea);border-radius:999px;font-size:.86rem;color:var(--humo)}
+.dos-planes{display:grid;gap:16px;margin-top:36px}
+.plan-c{padding:clamp(20px,3vw,32px);border:1px solid var(--linea);border-radius:8px;background:#121212}
+.plan-c.recomendado{border-color:rgba(253,253,253,.6)}
+.plan-c .plan-nombre{margin-top:14px}
+.puntos{margin:18px 0 22px}
+.puntos li{position:relative;padding:7px 0 7px 26px;color:var(--humo)}
+.puntos li::before{content:"✓";position:absolute;left:0;color:var(--blanco)}
+.puntos b{font-weight:500;color:var(--blanco)}
+.plan-c .tarifa{grid-template-columns:1fr;grid-template-areas:"nombre" "precio" "boton";gap:10px;padding:16px 18px}
+.plan-c .t-nombre{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.plan-c .t-nombre .fila{margin-top:0}
+.plan-c .tarifa .btn{width:100%;min-width:0}
+.plan-c .t-precio{text-align:left}
+@container (min-width:430px){.plan-c .tarifa{grid-template-columns:1fr auto;grid-template-areas:"nombre precio" "boton boton"}.plan-c .t-precio{text-align:right}}
+.plan-c .monto{font-size:1.6rem}
+.pasos-cortos{display:grid;gap:10px;margin-top:36px}
+.pasos-cortos li{display:flex;align-items:center;gap:14px;padding:14px 18px;border:1px solid var(--linea);border-radius:999px;color:var(--humo)}
+.pasos-cortos b{font:800 1rem/1 var(--titulo);color:var(--blanco)}
+.protos{display:grid;gap:16px;margin-top:32px}
+.proto{--c:var(--blanco);display:block;padding:20px;border:1px solid var(--linea);border-top:4px solid var(--c);border-radius:8px;background:radial-gradient(90% 55% at 50% 25%,color-mix(in srgb,var(--c) 15%,transparent),transparent 70%),#141414;text-decoration:none}
+.proto.hombres{--c:#B9C3CC}
+.proto.mujeres{--c:#DFAE91}
+.proto .etq{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--c);color:var(--negro);font:800 .66rem/1 var(--titulo);letter-spacing:.14em;text-transform:uppercase}
+.proto img{width:100%;max-width:480px;margin:12px auto 0}
+.proto h3{margin-top:12px}
+.proto .fila{display:block;margin-top:6px}
+.proto .monto{margin-top:14px}
+.proto .ver{display:inline-block;margin-top:14px;font:700 .7rem/1 var(--titulo);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+@media (min-width:760px){.caminos{grid-template-columns:repeat(3,1fr)}.pasos-cortos{grid-template-columns:repeat(3,1fr)}.protos{grid-template-columns:1fr 1fr}}
+/* PC: la foto del antes y después no se recorta ni crece de más (en celular se queda igual) */
+@media (min-width:900px){.coach>.cambio img{aspect-ratio:auto;width:auto;max-width:100%;max-height:min(68vh,560px);margin:0 auto}.coach>.cambio figcaption{text-align:center}}
+@media (min-width:980px){.dos-planes{grid-template-columns:1fr 1fr;align-items:start}}
 </style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3FWDD702DH"></script>
@@ -285,15 +335,15 @@ html{scroll-padding-top:110px}
 <body>
 <a class="salto" href="#contenido">Ir al contenido</a>
 
-<a class="franja" href="protocolo/" aria-label="Protocolo de Hipertrofia, 12 semanas, $399 MXN. Ver"><span class="franja-cinta" aria-hidden="true"><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i></span></a>
+<a class="franja" href="protocolo/" aria-label="Protocolos en PDF para hombres y mujeres, $399 MXN. Ver"><span class="franja-cinta" aria-hidden="true"><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i></span></a>
 <header class="nav" id="navbar">
   <a class="marca" href="#inicio" aria-label="KUROGANE METHOD, inicio"><img src="img/logo.webp" alt="" width="34" height="34"><span>KUROGANE <b>METHOD</b></span></a>
   <nav aria-label="Secciones">
     <ul>
-      <li><a href="#coach">El coach</a></li>
-      <li><a href="#metodo">El método</a></li>
       <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#coach">El coach</a></li>
       <li><a href="#planes">Planes</a></li>
+      <li><a href="#protocolos">Protocolos</a></li>
       <li><a href="#faq">Preguntas</a></li>
     </ul>
   </nav>
@@ -309,7 +359,7 @@ html{scroll-padding-top:110px}
   </div>
   <p class="cabecera" aria-hidden="true">KUROGANE <span>METHOD</span></p>
   <div class="portada-texto">
-    <p class="fila"><span class="solo-ancho"><b>Kurogane Method by Freddca</b> · </span><span class="junto">Coaching fitness online ·</span> <span class="junto">Empiezas en 48 h</span></p>
+    <p class="fila"><span class="solo-ancho"><b>Kurogane Method by Freddca</b> · </span><span class="junto">Coaching fitness online ·</span> <span class="junto">Estudiantes y Pro</span></p>
     <h1>No nací con genética. <b>Me construí<span class="punto">.</span></b></h1>
     <p class="bajada">Te ayudo a construir <strong>el físico que realmente quieres</strong> sin perder más el tiempo. Sudar no es progresar.</p>
     <div class="acciones">
@@ -324,83 +374,35 @@ html{scroll-padding-top:110px}
   </ul>
 </section>
 
-<section class="seccion" id="coach">
-  <div class="contenedor coach">
-    <figure>
-      <img src="img/coach.webp" width="800" height="1000" loading="lazy" alt="Freddy Carreño sentado en una banca del gimnasio, con playera negra de manga larga">
-      <figcaption class="fila">Freddy Carreño · @el.freddca</figcaption>
-    </figure>
-    <div>
-      <p class="fila"><b>01</b> — El coach</p>
-      <h2>Freddy <b>Carreño</b></h2>
-      <p class="fila" style="margin-top:14px">Coach fitness online y creador de contenido</p>
-      <p class="bio">Llevo años estudiando la ciencia detrás del cuerpo humano para que no tengas que hacerlo tú. No soy un influencer que vende planes genéricos — soy el coach que revisa tu caso y construye una estrategia única para ti.</p>
-      <figure class="cambio">
-        <img src="img/freddy_antes_despues.jpg" width="1172" height="1090" loading="lazy" alt="Freddy Carreño antes y después, en la misma pose de pecho de lado">
-        <figcaption class="fila">Mi antes y después</figcaption>
-      </figure>
-      <dl class="certs">
-        <div><dt>Nutrición Fitness y Deportiva</dt><dd>Instituto IIAF</dd></div>
-        <div><dt>Especialista en Programación para la Hipertrofia</dt><dd>APEKS Performance</dd></div>
-        <div><dt>Especialización en Intensificación de Glúteo</dt><dd>Certificación especializada</dd></div>
-      </dl>
-      <a class="enlace" href="https://www.instagram.com/el.freddca/" target="_blank" rel="noopener">Instagram · @el.freddca</a>
-    </div>
-  </div>
-</section>
-
-<section class="seccion" id="metodo">
+<section class="seccion" id="caminos">
   <div class="contenedor">
-    <p class="fila"><b>02</b> — El método · Lo que incluye</p>
-    <h2>Por qué <b>Kurogane Method</b></h2>
-    <ul class="pilares" id="beneficios">
-      <li>
-        <h3>Entrenamiento con ciencia</h3>
-        <p>Planes de hipertrofia basados en evidencia, autorregulación con RIR y sobrecarga progresiva real. Tu rutina evoluciona contigo.</p>
-      </li>
-      <li>
-        <h3>Soporte directo por Telegram</h3>
-        <p>Comunicación directa conmigo. Resuelvo tus dudas en tiempo real para que tu ejecución nunca falle.</p>
-      </li>
-      <li>
-        <h3>Check-ins con estrategia</h3>
-        <p>Ajustamos macros y volumen según tu progreso real. Cada semana tenemos datos concretos para decidir el siguiente paso.</p>
-      </li>
-      <li>
-        <h3>Ecosistema Kurogane Method App</h3>
-        <p>Tu plan, alimentación, guía de suplementación y registro de cargas en una sola app nativa para iOS y Android.</p>
-      </li>
+    <p class="fila"><b>01</b> — Empieza aquí</p>
+    <h2>¿Qué estás <b>buscando</b>?</h2>
+    <ul class="caminos">
+      <li><a href="#estudiantes">
+        <span class="fila">Coaching · Estudiantes</span>
+        <h3>Estudias y quieres tu plan hecho para ti</h3>
+        <span class="desde">desde <b>$600</b> al mes</span><span class="ir" aria-hidden="true">→</span>
+      </a></li>
+      <li><a href="#pro">
+        <span class="fila">Coaching · Pro</span>
+        <h3>Quieres que revise tu proceso cada semana</h3>
+        <span class="desde">desde <b>$750</b> al mes</span><span class="ir" aria-hidden="true">→</span>
+      </a></li>
+      <li><a href="#protocolos">
+        <span class="fila">PDF · Por tu cuenta</span>
+        <h3>Prefieres entrenar con un programa de 12 semanas</h3>
+        <span class="desde">pago único de <b>$399</b></span><span class="ir" aria-hidden="true">→</span>
+      </a></li>
     </ul>
-
-    <div class="pasos-cabeza" id="como-funciona">
-      <p class="fila">El proceso</p>
-      <h2>Cómo <b>funciona</b></h2>
-      <p class="entrada">Puedes pagar tu plan directo o hablar conmigo primero.</p>
-    </div>
-    <ol class="pasos">
-      <li>
-        <h3>Aplica al coaching</h3>
-        <p>Agenda una videollamada conmigo. Me cuentas tu situación, tus objetivos y tu disponibilidad.</p>
-      </li>
-      <li>
-        <h3>Te contacto personalmente</h3>
-        <p>En menos de 24 h reviso tu caso y te escribo para conocerlo a fondo y ver si hacemos match.</p>
-      </li>
-      <li>
-        <h3>Empieza tu transformación</h3>
-        <p>Acceso a Kurogane Method App en 48 h con tu plan de entrenamiento y nutrición personalizado, listo para arrancar.</p>
-      </li>
-    </ol>
   </div>
 </section>
 
 <section class="seccion" id="resultados">
   <div class="contenedor">
-    <p class="fila"><b>03</b> — Resultados reales</p>
+    <p class="fila"><b>02</b> — Resultados reales</p>
     <h2>Sus <b>transformaciones</b></h2>
-    <p class="entrada">Personas reales, comprometidas con el proceso.</p>
-    <div class="tira" role="region" aria-label="Fotos de resultados, desliza para ver más" tabindex="0">
-      <figure>
+    <div class="tira" role="region" aria-label="Fotos de resultados, desliza para ver más" tabindex="0">      <figure>
         <img src="img/testi_volumen.jpg" width="1171" height="1033" loading="lazy" alt="Antes y después de un asesorado: ganancia muscular">
         <figcaption class="fila">Ganancia muscular</figcaption>
       </figure>
@@ -432,142 +434,152 @@ html{scroll-padding-top:110px}
   </div>
 </section>
 
+<section class="seccion" id="coach">
+  <div class="contenedor coach">
+    <figure class="cambio">
+      <img src="img/freddy_antes_despues.jpg" width="1172" height="1090" loading="lazy" alt="Freddy Carreño antes y después, en la misma pose de pecho de lado">
+      <figcaption class="fila">Mi antes y después</figcaption>
+    </figure>
+    <div>
+      <p class="fila"><b>03</b> — El coach</p>
+      <h2>Freddy <b>Carreño</b></h2>
+      <p class="bio">Soy culturista y coach. No vendo planes genéricos: reviso tu caso y armo tu entreno y tu comida para ti, con lo que dice la ciencia.</p>
+      <ul class="certs-cortas">
+        <li>Nutrición Fitness y Deportiva · IIAF</li>
+        <li>Programación para la Hipertrofia · APEKS</li>
+        <li>Intensificación de Glúteo</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="seccion" id="planes">
   <div class="contenedor">
-    <p class="fila"><b>04</b> — Nuestros planes</p>
-    <h2>Elige tu <b>nivel</b></h2>
-    <p class="entrada">Paga tu plan directo con tarjeta o a meses sin intereses. ¿Prefieres hablar antes? Agenda una videollamada.</p>
-    <p class="fila aviso"><b>Solo trabajo con personas comprometidas</b> — <span class="junto">empiezas en 48&nbsp;h</span></p>
+    <p class="fila"><b>04</b> — Coaching 1:1</p>
+    <h2>Estudiantes <b>o Pro</b></h2>
+    <p class="entrada">En los dos tu plan lo hago yo y es solo para ti, en Kurogane Method App. Lo que cambia es qué tan seguido reviso tu proceso.</p>
 
-    <div class="plan">
-      <div>
-        <span class="sello">VIP Elite</span>
-        <h3 class="plan-nombre">Coaching 1:1 online</h3>
-        <p class="plan-desc">Atención total y personalizada. Yo construyo, ajusto y superviso cada detalle de tu proceso.</p>
-        <ul class="incluye">
-          <li>Acceso a Kurogane Method App</li>
-          <li>Plan de entrenamiento 100% personalizado</li>
-          <li>Plan alimenticio con tus gustos y tiempos</li>
-          <li>Guía de suplementación</li>
-          <li>Check-ins semanales analizados por mí</li>
-          <li>Soporte directo por Telegram</li>
-          <li>Ajustes manuales según tu progreso</li>
+    <div class="dos-planes">
+      <article class="plan-c" id="estudiantes">
+        <span class="sello">Estudiantes</span>
+        <h3 class="plan-nombre">Para quien estudia</h3>
+        <ul class="puntos">
+          <li>Entreno y comida hechos para ti</li>
+          <li><b>1 revisión al mes</b> con sus ajustes</li>
+          <li>Dudas en grupo</li>
+          <li>Videollamada de bienvenida y una grupal al mes</li>
         </ul>
-        <a class="btn btn-linea" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3jCahuGgfph31205Tt-wlHNhJ_hXhgsWSqUfywuQsQ-OV245SOcjatlbE25cGzwJ3UJIjXC3_P" target="_blank" rel="noopener">¿Dudas? Agenda una videollamada</a>
-      </div>
-
-      <div>
         <ul class="tarifas">
           <li class="tarifa">
-            <div class="t-nombre"><h4>Mensual</h4></div>
-            <div class="t-precio"><span class="monto">$1,199 <small>MXN</small></span><span id="usd-1m" class="pp-usd"></span></div>
-            <div class="t-detalle"><span>Contado o 3 MSI de $400</span></div>
-            <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/24553b61-e7d2-4e30-814f-9fb173fac1e4" target="_blank" rel="noopener" data-plan="1 mes" data-price="1199">Pagar 1 mes</a>
+            <div class="t-nombre"><h4>1 mes</h4></div>
+            <div class="t-precio"><span class="monto">$699 <small>MXN</small></span></div>
+            <a class="btn btn-claro" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3jCahuGgfph31205Tt-wlHNhJ_hXhgsWSqUfywuQsQ-OV245SOcjatlbE25cGzwJ3UJIjXC3_P" target="_blank" rel="noopener">Agendar</a>
           </li>
           <li class="tarifa">
-            <div class="t-nombre"><h4>Trimestral</h4><span class="fila">Ahorras 17%</span></div>
-            <div class="t-precio"><span class="monto">$2,999 <small>MXN</small></span><span id="usd-3m" class="pp-usd"></span></div>
-            <div class="t-detalle"><span>3 MSI de $1,000</span><span><s>$3,597</s> antes</span></div>
-            <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/e52eb42e-6fb8-42f2-94c9-79c9cb21abdc" target="_blank" rel="noopener" data-plan="3 meses" data-price="2999">Pagar 3 meses</a>
+            <div class="t-nombre"><h4>3 meses</h4><span class="fila">$633 al mes</span></div>
+            <div class="t-precio"><span class="monto">$1,899 <small>MXN</small></span></div>
+            <a class="btn btn-claro" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3jCahuGgfph31205Tt-wlHNhJ_hXhgsWSqUfywuQsQ-OV245SOcjatlbE25cGzwJ3UJIjXC3_P" target="_blank" rel="noopener">Agendar</a>
           </li>
           <li class="tarifa recomendada">
-            <div class="t-nombre"><h4>Semestral</h4><span class="fila">Recomendado · Ahorras 31%</span></div>
-            <div class="t-precio"><span class="monto">$4,999 <small>MXN</small></span><span id="usd-6m" class="pp-usd"></span></div>
-            <div class="t-detalle"><span>Hasta 6 MSI de $833</span><span><s>$7,194</s> antes</span></div>
-            <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/60203e0d-c806-42c9-bb7e-191015b90825" target="_blank" rel="noopener" data-plan="6 meses" data-price="4999">Pagar 6 meses</a>
+            <div class="t-nombre"><h4>6 meses</h4><span class="fila">$600 al mes</span></div>
+            <div class="t-precio"><span class="monto">$3,599 <small>MXN</small></span></div>
+            <a class="btn btn-claro" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3jCahuGgfph31205Tt-wlHNhJ_hXhgsWSqUfywuQsQ-OV245SOcjatlbE25cGzwJ3UJIjXC3_P" target="_blank" rel="noopener">Agendar</a>
+          </li>
+        </ul>
+        <p class="pago"><strong>Credencial o constancia vigente obligatoria.</strong> Primero es la videollamada, me compartes tu comprobante y te mando tu link de pago.</p>
+        <p class="pago"><strong>Primera generación: 20 lugares.</strong> Inscripción del 10 al 31 de diciembre; arrancamos el lunes 11 de enero de 2027.</p>
+      </article>
+
+      <article class="plan-c recomendado" id="pro">
+        <span class="sello">Pro</span>
+        <h3 class="plan-nombre">Atención 1 a 1</h3>
+        <ul class="puntos">
+          <li>Entreno y comida hechos para ti</li>
+          <li><b>Revisión cada semana</b> y los ajustes que pida tu progreso</li>
+          <li>Dudas directo conmigo por Telegram</li>
+          <li>Videollamada 1 a 1 cada mes</li>
+        </ul>
+        <ul class="tarifas">
+          <li class="tarifa">
+            <div class="t-nombre"><h4>1 mes</h4></div>
+            <div class="t-precio"><span class="monto">$1,199 <small>MXN</small></span></div>
+            <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/24553b61-e7d2-4e30-814f-9fb173fac1e4" target="_blank" rel="noopener" data-plan="1 mes" data-price="1199">Pagar</a>
           </li>
           <li class="tarifa">
-            <div class="t-nombre"><h4>Anual</h4><span class="fila">Ahorras 37%</span></div>
-            <div class="t-precio"><span class="monto">$8,999 <small>MXN</small></span><span id="usd-12m" class="pp-usd"></span></div>
-            <div class="t-detalle"><span>Hasta 12 MSI de $750</span><span><s>$14,388</s> antes</span></div>
-            <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/0ee79e9c-ca3a-4ab2-bb9c-e1c49641d6e9" target="_blank" rel="noopener" data-plan="12 meses" data-price="8999">Pagar 12 meses</a>
+            <div class="t-nombre"><h4>3 meses</h4><span class="fila">Ahorras 17%</span></div>
+            <div class="t-precio"><span class="monto">$2,999 <small>MXN</small></span></div>
+            <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/e52eb42e-6fb8-42f2-94c9-79c9cb21abdc" target="_blank" rel="noopener" data-plan="3 meses" data-price="2999">Pagar</a>
+          </li>
+          <li class="tarifa recomendada">
+            <div class="t-nombre"><h4>6 meses</h4><span class="fila">Recomendado · Ahorras 31%</span></div>
+            <div class="t-precio"><span class="monto">$4,999 <small>MXN</small></span></div>
+            <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/60203e0d-c806-42c9-bb7e-191015b90825" target="_blank" rel="noopener" data-plan="6 meses" data-price="4999">Pagar</a>
+          </li>
+          <li class="tarifa">
+            <div class="t-nombre"><h4>12 meses</h4><span class="fila">Ahorras 37%</span></div>
+            <div class="t-precio"><span class="monto">$8,999 <small>MXN</small></span></div>
+            <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/0ee79e9c-ca3a-4ab2-bb9c-e1c49641d6e9" target="_blank" rel="noopener" data-plan="12 meses" data-price="8999">Pagar</a>
           </li>
         </ul>
-        <p class="pago">Pago seguro con Clip · tarjeta de débito o crédito. <strong>Meses sin intereses</strong> con tarjetas de crédito participantes.</p>
-      </div>
+        <p class="pago">Pago seguro con Clip, con tarjeta de débito o crédito y <strong>meses sin intereses</strong> con tarjetas participantes. Empiezas en 48 h.</p>
+        <p class="pago"><strong>Compromiso:</strong> si no cumples mínimo 3 check-ins al mes y el registro de tus datos, se puede dar de baja tu plan sin reembolso.</p>
+      </article>
     </div>
 
-    <div class="compromiso">
-      <p class="fila"><b>Política estricta</b></p>
-      <p>Al acceder al coaching, entiendo que Kurogane Method <strong>solo trabaja con personas comprometidas</strong>. Si no cumplo con mínimo 3 checks dentro del mes junto con el llenado de mis datos de entrenamiento/nutrición, acepto que se puede dar de baja mi membresía sin reembolso para que otra persona pueda aprovechar mi espacio.</p>
-    </div>
+    <ol class="pasos-cortos">
+      <li><b>1</b> Agendas tu videollamada</li>
+      <li><b>2</b> Hablamos de tu caso y pagas tu plan</li>
+      <li><b>3</b> Recibes tu plan en Kurogane Method App</li>
+    </ol>
+  </div>
+</section>
 
-    <div class="producto" id="protocolo">
-      <picture class="producto-img">
-        <source media="(max-width:700px)" srcset="img/protocolo_libro-900.webp">
-        <img src="img/protocolo_libro.webp" alt="Protocolo de Hipertrofia en PDF: la portada y dos páginas de adentro" width="1279" height="792" loading="lazy" decoding="async">
-      </picture>
-      <div class="producto-info">
-        <span class="sello">Por tu cuenta</span>
-        <h3 class="plan-nombre">Protocolo de Hipertrofia · 12 semanas</h3>
-        <p class="plan-desc">El programa completo, bloque por bloque, con sus series, sus repeticiones y su RIR. Es el mismo para todos: si quieres que se ajuste a ti, eso es el coaching 1:1.</p>
-        <ul class="incluye">
-          <li>12 semanas en 3 bloques · 6 días por semana</li>
-          <li>31 ejercicios ilustrados, con su técnica y sus variantes</li>
-          <li>Cuánto comer, el fin de semana y suplementos con respaldo</li>
-          <li>PDF de 44 páginas para tu celular</li>
-        </ul>
-        <div class="producto-compra">
-          <div>
-            <span class="fila"><b>Pago único</b></span>
-            <span class="monto" data-enero="$498 <small>MXN</small>"><s>$498</s> $399 <small>MXN</small></span>
-            <span id="usd-proto" class="pp-usd"></span>
-          </div>
-          <a class="btn btn-claro pp-pay" href="https://payhip.com/b/7hO0o" target="_blank" rel="noopener" data-item="Protocolo de Hipertrofia" data-price="399">Comprar protocolo</a>
-        </div>
-        <p class="pago">Te llega a tu correo al pagar · pago seguro con Stripe, tarjeta de débito o crédito.</p>
-      </div>
-    </div>
-
-    <div class="producto" id="protocolo-mujeres">
-      <picture class="producto-img">
-        <source media="(max-width:700px)" srcset="img/protocolo_mujeres_libro-900.webp">
-        <img src="img/protocolo_mujeres_libro.webp" alt="Protocolo Mujeres en PDF: la portada y dos páginas de adentro" width="1279" height="792" loading="lazy" decoding="async">
-      </picture>
-      <div class="producto-info">
-        <span class="sello">Por tu cuenta</span>
-        <h3 class="plan-nombre">Protocolo Mujeres · Glúteo y pierna · 12 semanas</h3>
-        <p class="plan-desc">El programa completo, bloque por bloque, con sus series, sus repeticiones y su RIR. Es el mismo para todas: si quieres que se ajuste a ti, eso es el coaching 1:1.</p>
-        <ul class="incluye">
-          <li>12 semanas en 3 bloques · 5 días por semana</li>
-          <li>19 ejercicios ilustrados, con su técnica y sus variantes</li>
-          <li>Lo que dice la evidencia del glúteo y qué ajustar según tu ciclo</li>
-          <li>PDF de 36 páginas para tu celular</li>
-        </ul>
-        <div class="producto-compra">
-          <div>
-            <span class="fila"><b>Pago único</b></span>
-            <span class="monto" data-enero="$498 <small>MXN</small>"><s>$498</s> $399 <small>MXN</small></span>
-            <span id="usd-proto-m" class="pp-usd"></span>
-          </div>
-          <a class="btn btn-claro pp-pay" href="https://payhip.com/b/Vg6Qr" target="_blank" rel="noopener" data-item="Protocolo Mujeres" data-price="399">Comprar protocolo</a>
-        </div>
-        <p class="pago">Te llega a tu correo al pagar · pago seguro con Stripe, tarjeta de débito o crédito.</p>
-      </div>
+<section class="seccion" id="protocolos">
+  <div class="contenedor">
+    <p class="fila"><b>05</b> — Por tu cuenta</p>
+    <h2>Protocolos <b>en PDF</b></h2>
+    <p class="entrada">Un programa de 12 semanas, el mismo para todos, por un pago único.</p>
+    <div class="protos">
+      <a class="proto hombres" href="protocolo/#hombres">
+        <span class="etq">Hombres</span>
+        <img src="img/protocolo_libro-900.webp" alt="Protocolo Hombres en PDF" width="900" height="557" loading="lazy">
+        <h3>Protocolo Hombres · Hipertrofia</h3>
+        <span class="fila">6 días · 31 ejercicios · 44 páginas</span>
+        <span class="monto" data-enero="$498 <small>MXN</small>"><s>$498</s> $399 <small>MXN</small></span>
+        <span class="ver">Ver protocolo →</span>
+      </a>
+      <a class="proto mujeres" href="protocolo/#mujeres">
+        <span class="etq">Mujeres</span>
+        <img src="img/protocolo_mujeres_libro-900.webp" alt="Protocolo Mujeres en PDF" width="900" height="557" loading="lazy">
+        <h3>Protocolo Mujeres · Glúteo y pierna</h3>
+        <span class="fila">5 días · 19 ejercicios · 36 páginas</span>
+        <span class="monto" data-enero="$498 <small>MXN</small>"><s>$498</s> $399 <small>MXN</small></span>
+        <span class="ver">Ver protocolo →</span>
+      </a>
     </div>
   </div>
 </section>
 
 <section class="seccion" id="faq">
   <div class="contenedor">
-    <p class="fila"><b>05</b> — Preguntas</p>
+    <p class="fila"><b>06</b> — Preguntas</p>
     <h2>Preguntas <b>frecuentes</b></h2>
     <div class="faq">
       <details>
         <summary>¿Necesito experiencia previa?</summary>
-        <p>No. Mis planes se adaptan a tu nivel, seas principiante o avanzado. Ajusto todo a tu biotipo, estilo de vida y equipo disponible en tu gym.</p>
+        <p>No. Tu plan se arma según tu nivel, tu horario y el equipo que tienes en tu gym.</p>
       </details>
       <details>
-        <summary>¿Cómo funciona el proceso de aplicación?</summary>
-        <p>Agendas una videollamada, me cuentas tus datos y hablamos de tu caso. Si hay match, procedes con el pago y en 48 h tienes acceso a Kurogane Method App con todo listo.</p>
+        <summary>¿Cómo empiezo?</summary>
+        <p>Agendas tu videollamada y hablamos de tu caso. En Pro pagas y en 48 h tienes tu plan en la app; en Estudiantes primero me compartes tu comprobante y arrancas con tu generación.</p>
       </details>
       <details>
-        <summary>¿En cuánto tiempo me contactan?</summary>
-        <p>Máximo 24 horas. Reviso cada aplicación personalmente antes de contactarte.</p>
+        <summary>¿Qué comprobante necesito para Estudiantes?</summary>
+        <p>Tu credencial vigente o la constancia de inscripción de tu ciclo actual, con tu nombre y tu escuela. Tapa tu CURP, tu matrícula y tu domicilio; lo reviso y lo borro.</p>
       </details>
       <details>
         <summary>¿Cómo puedo pagar?</summary>
-        <p>Con tarjeta de débito o crédito, con pago seguro por Clip. Hay meses sin intereses con tarjetas de crédito participantes.</p>
+        <p>Con tarjeta de débito o crédito. El coaching se paga con Clip (en Pro hay meses sin intereses) y los protocolos con Stripe.</p>
       </details>
     </div>
   </div>
@@ -608,21 +620,6 @@ alBajar();
 
 // Desde el 1 de enero (hora del centro de México) el protocolo queda en $498, igual que en Payhip
 if (Date.now() >= Date.parse('2027-01-01T00:00:00-06:00')) { document.querySelectorAll('[data-enero]').forEach(e => { e.innerHTML = e.dataset.enero; }); document.querySelectorAll('.franja b').forEach(e => { e.textContent = '$498 MXN'; }); }
-
-// Precio aproximado en dólares, con el tipo de cambio del día
-fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/mxn.json')
-  .then(res => res.json())
-  .then(data => {
-    const rate = data.mxn.usd;
-    const setUsd = (id, mxn) => { const el = document.getElementById(id); if (el) el.textContent = `(~$${Math.round(mxn * rate)} USD)`; };
-    setUsd('usd-1m', 1199);
-    setUsd('usd-3m', 2999);
-    setUsd('usd-6m', 4999);
-    setUsd('usd-12m', 8999);
-    setUsd('usd-proto', 399);
-    setUsd('usd-proto-m', 399);
-  })
-  .catch(err => console.log('Error USD:', err));
 
 // Analytics: inicio de pago
 document.querySelectorAll('.pp-pay').forEach(a => a.addEventListener('click', () => {
