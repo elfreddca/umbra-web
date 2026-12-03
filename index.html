@@ -188,6 +188,7 @@ html{scroll-padding-top:110px}
 .producto-compra{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 24px;margin-top:26px;padding-top:22px;border-top:1px solid var(--blanco)}
 .producto-compra .fila{display:block;margin-bottom:8px}
 .producto-compra .monto{font-size:2.6rem}
+.monto s{margin-right:.2em;font-size:.5em;color:var(--humo)}
 .producto-compra .btn{flex:1 1 220px;min-height:56px}
 @media (min-width:980px){.producto{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;gap:clamp(32px,4vw,64px)}}
 .compromiso{max-width:70ch;margin-top:clamp(56px,7vw,90px);padding:2px 0 2px 22px;border-left:2px solid var(--rojo)}
@@ -284,7 +285,7 @@ html{scroll-padding-top:110px}
 <body>
 <a class="salto" href="#contenido">Ir al contenido</a>
 
-<a class="franja" href="protocolo/" aria-label="Protocolo de Hipertrofia, 12 semanas, $400 MXN. Ver"><span class="franja-cinta" aria-hidden="true"><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$400 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$400 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$400 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$400 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$400 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$400 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$400 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$400 MXN</b></span><i></i><span>Ver →</span><i></i></span></a>
+<a class="franja" href="protocolo/" aria-label="Protocolo de Hipertrofia, 12 semanas, $399 MXN. Ver"><span class="franja-cinta" aria-hidden="true"><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolo de Hipertrofia</span><i></i><span>12 semanas</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i></span></a>
 <header class="nav" id="navbar">
   <a class="marca" href="#inicio" aria-label="KUROGANE METHOD, inicio"><img src="img/logo.webp" alt="" width="34" height="34"><span>KUROGANE <b>METHOD</b></span></a>
   <nav aria-label="Secciones">
@@ -494,25 +495,52 @@ html{scroll-padding-top:110px}
     <div class="producto" id="protocolo">
       <picture class="producto-img">
         <source media="(max-width:700px)" srcset="img/protocolo_libro-900.webp">
-        <img src="img/protocolo_libro.webp" alt="Protocolo de Hipertrofia en PDF: la portada y dos páginas de adentro" width="1291" height="794" loading="lazy" decoding="async">
+        <img src="img/protocolo_libro.webp" alt="Protocolo de Hipertrofia en PDF: la portada y dos páginas de adentro" width="1279" height="792" loading="lazy" decoding="async">
       </picture>
       <div class="producto-info">
         <span class="sello">Por tu cuenta</span>
         <h3 class="plan-nombre">Protocolo de Hipertrofia · 12 semanas</h3>
-        <p class="plan-desc">El programa completo, fase por fase, con sus series, sus repeticiones y su RIR. Es el mismo para todos: si quieres que se ajuste a ti, eso es el coaching 1:1.</p>
+        <p class="plan-desc">El programa completo, bloque por bloque, con sus series, sus repeticiones y su RIR. Es el mismo para todos: si quieres que se ajuste a ti, eso es el coaching 1:1.</p>
         <ul class="incluye">
-          <li>12 semanas en 4 fases · 6 días por semana</li>
-          <li>31 ejercicios con sus claves y sustituciones</li>
-          <li>Cuánto comer, sueño, pasos y suplementos con respaldo</li>
-          <li>PDF de 50 páginas para tu celular</li>
+          <li>12 semanas en 3 bloques · 6 días por semana</li>
+          <li>31 ejercicios ilustrados, con su técnica y sus variantes</li>
+          <li>Cuánto comer, el fin de semana y suplementos con respaldo</li>
+          <li>PDF de 44 páginas para tu celular</li>
         </ul>
         <div class="producto-compra">
           <div>
             <span class="fila"><b>Pago único</b></span>
-            <span class="monto">$400 <small>MXN</small></span>
+            <span class="monto" data-enero="$498 <small>MXN</small>"><s>$498</s> $399 <small>MXN</small></span>
             <span id="usd-proto" class="pp-usd"></span>
           </div>
-          <a class="btn btn-claro pp-pay" href="https://payhip.com/b/7hO0o" target="_blank" rel="noopener" data-item="Protocolo de Hipertrofia" data-price="400">Comprar protocolo</a>
+          <a class="btn btn-claro pp-pay" href="https://payhip.com/b/7hO0o" target="_blank" rel="noopener" data-item="Protocolo de Hipertrofia" data-price="399">Comprar protocolo</a>
+        </div>
+        <p class="pago">Te llega a tu correo al pagar · pago seguro con Stripe, tarjeta de débito o crédito.</p>
+      </div>
+    </div>
+
+    <div class="producto" id="protocolo-mujeres">
+      <picture class="producto-img">
+        <source media="(max-width:700px)" srcset="img/protocolo_mujeres_libro-900.webp">
+        <img src="img/protocolo_mujeres_libro.webp" alt="Protocolo Mujeres en PDF: la portada y dos páginas de adentro" width="1279" height="792" loading="lazy" decoding="async">
+      </picture>
+      <div class="producto-info">
+        <span class="sello">Por tu cuenta</span>
+        <h3 class="plan-nombre">Protocolo Mujeres · Glúteo y pierna · 12 semanas</h3>
+        <p class="plan-desc">El programa completo, bloque por bloque, con sus series, sus repeticiones y su RIR. Es el mismo para todas: si quieres que se ajuste a ti, eso es el coaching 1:1.</p>
+        <ul class="incluye">
+          <li>12 semanas en 3 bloques · 5 días por semana</li>
+          <li>19 ejercicios ilustrados, con su técnica y sus variantes</li>
+          <li>Lo que dice la evidencia del glúteo y qué ajustar según tu ciclo</li>
+          <li>PDF de 36 páginas para tu celular</li>
+        </ul>
+        <div class="producto-compra">
+          <div>
+            <span class="fila"><b>Pago único</b></span>
+            <span class="monto" data-enero="$498 <small>MXN</small>"><s>$498</s> $399 <small>MXN</small></span>
+            <span id="usd-proto-m" class="pp-usd"></span>
+          </div>
+          <a class="btn btn-claro pp-pay" href="https://payhip.com/b/Vg6Qr" target="_blank" rel="noopener" data-item="Protocolo Mujeres" data-price="399">Comprar protocolo</a>
         </div>
         <p class="pago">Te llega a tu correo al pagar · pago seguro con Stripe, tarjeta de débito o crédito.</p>
       </div>
@@ -578,6 +606,9 @@ const alBajar = () => nb.classList.toggle('scrolled', window.scrollY > 24);
 window.addEventListener('scroll', alBajar, { passive: true });
 alBajar();
 
+// Desde el 1 de enero (hora del centro de México) el protocolo queda en $498, igual que en Payhip
+if (Date.now() >= Date.parse('2027-01-01T00:00:00-06:00')) { document.querySelectorAll('[data-enero]').forEach(e => { e.innerHTML = e.dataset.enero; }); document.querySelectorAll('.franja b').forEach(e => { e.textContent = '$498 MXN'; }); }
+
 // Precio aproximado en dólares, con el tipo de cambio del día
 fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/mxn.json')
   .then(res => res.json())
@@ -588,7 +619,8 @@ fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currenci
     setUsd('usd-3m', 2999);
     setUsd('usd-6m', 4999);
     setUsd('usd-12m', 8999);
-    setUsd('usd-proto', 400);
+    setUsd('usd-proto', 399);
+    setUsd('usd-proto-m', 399);
   })
   .catch(err => console.log('Error USD:', err));
 

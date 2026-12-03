@@ -65,6 +65,7 @@ main{width:min(520px,100%);margin:0 auto;padding:40px 18px 40px}
 .producto .etq{display:inline-block;padding:4px 8px;border-radius:999px;background:var(--acento);color:var(--negro);font:700 .52rem/1 var(--titulo);letter-spacing:.12em;text-transform:uppercase}
 .producto h3{margin:7px 0 0;font:700 .86rem/1.2 var(--titulo)}
 .producto .precio{display:block;margin-top:6px;font:300 1.15rem/1 var(--titulo)}
+.producto .precio s{margin-right:.2em;font-size:.7em;color:var(--humo)}
 .producto .precio small{font:500 .5rem/1 var(--titulo);letter-spacing:.12em;color:var(--humo)}
 .flecha{font:400 1.2rem/1 var(--titulo);color:var(--humo)}
 
@@ -132,11 +133,20 @@ main{width:min(520px,100%);margin:0 auto;padding:40px 18px 40px}
   <p class="seccion">Programas</p>
   <div class="lista">
     <a class="producto" href="../protocolo/" data-enlace="Protocolo de Hipertrofia">
-      <img src="../img/protocolo_libro-900.webp" alt="" width="900" height="554">
+      <img src="../img/protocolo_libro-900.webp" alt="" width="900" height="557">
       <div>
         <span class="etq">PDF · Nuevo</span>
         <h3>Protocolo de Hipertrofia · 12 semanas</h3>
-        <span class="precio">$400 <small>MXN</small></span>
+        <span class="precio" data-enero="$498 <small>MXN</small>"><s>$498</s> $399 <small>MXN</small></span>
+      </div>
+      <span class="flecha" aria-hidden="true">→</span>
+    </a>
+    <a class="producto" href="../protocolo-mujeres/" data-enlace="Protocolo Mujeres">
+      <img src="../img/protocolo_mujeres_libro-900.webp" alt="" width="900" height="557">
+      <div>
+        <span class="etq">PDF · Nuevo</span>
+        <h3>Protocolo Mujeres · Glúteo y pierna</h3>
+        <span class="precio" data-enero="$498 <small>MXN</small>"><s>$498</s> $399 <small>MXN</small></span>
       </div>
       <span class="flecha" aria-hidden="true">→</span>
     </a>
@@ -157,6 +167,8 @@ main{width:min(520px,100%);margin:0 auto;padding:40px 18px 40px}
   <p class="pie"><a href="../">www.elfreddca.com</a></p>
 </main>
 <script>
+// Desde el 1 de enero (hora del centro de México) los protocolos quedan en $498, igual que en Payhip
+if (Date.now() >= Date.parse('2027-01-01T00:00:00-06:00')) document.querySelectorAll('[data-enero]').forEach(e => { e.innerHTML = e.dataset.enero; });
 // Analytics: qué enlace tocan desde la bio
 document.querySelectorAll('[data-enlace]').forEach(a => a.addEventListener('click', () => {
   if (typeof gtag === 'function') gtag('event', 'clic_enlace_bio', { enlace: a.dataset.enlace });
