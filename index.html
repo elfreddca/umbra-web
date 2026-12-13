@@ -301,6 +301,7 @@ html{scroll-padding-top:110px}
 .plan-c .tarifa{grid-template-columns:1fr;grid-template-areas:"nombre" "precio" "boton";gap:10px;padding:16px 18px}
 .plan-c .t-nombre{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .plan-c .t-nombre .fila{margin-top:0}
+.plan-c .t-beneficio{flex-basis:100%;margin:2px 0 0;font-size:.85rem;color:var(--humo)}
 .plan-c .tarifa .btn{width:100%;min-width:0}
 .plan-c .t-precio{text-align:left}
 @container (min-width:430px){.plan-c .tarifa{grid-template-columns:1fr auto;grid-template-areas:"nombre precio" "boton boton"}.plan-c .t-precio{text-align:right}}
@@ -467,7 +468,6 @@ html{scroll-padding-top:110px}
           <li>Entreno y comida hechos para ti</li>
           <li><b>1 revisión al mes</b> con sus ajustes</li>
           <li>Dudas en grupo</li>
-          <li>Videollamada de bienvenida y una grupal al mes</li>
         </ul>
         <p class="pago" id="verificacion-estudiantes"><strong>Antes de pagar:</strong> este plan es solo para estudiantes con credencial o constancia vigente. Cupo total: 20 lugares entre los dos planes.</p>
         <p class="pago"><strong>Después de pagar:</strong> <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener"><strong><u>escríbeme por Instagram (@el.freddca)</u></strong></a> con la palabra «Estudiantes» y el folio de tu recibo de Clip. Si es tu primer mensaje, espera a que acepte tu solicitud. Luego mándame por privado una foto de tu credencial o constancia. Deja visibles tu nombre, escuela y vigencia; tapa tu CURP, matrícula y domicilio.</p>
@@ -493,7 +493,6 @@ html{scroll-padding-top:110px}
           <li>Entreno y comida hechos para ti</li>
           <li><b>Revisión cada semana</b> y los ajustes que pida tu progreso</li>
           <li>Dudas directo conmigo por Telegram</li>
-          <li>Videollamada 1 a 1 cada mes</li>
         </ul>
         <ul class="tarifas">
           <li class="tarifa">
@@ -512,7 +511,7 @@ html{scroll-padding-top:110px}
             <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/60203e0d-c806-42c9-bb7e-191015b90825" target="_blank" rel="noopener" data-plan="6 meses" data-price="4999">Pagar</a>
           </li>
           <li class="tarifa">
-            <div class="t-nombre"><h4>12 meses</h4><span class="fila">Ahorras 37%</span></div>
+            <div class="t-nombre"><h4>12 meses</h4><span class="fila">Ahorras 37%</span><p class="t-beneficio">Incluye una videollamada 1 a 1 al mes.</p></div>
             <div class="t-precio"><span class="monto">$8,999 <small>MXN</small></span></div>
             <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/0ee79e9c-ca3a-4ab2-bb9c-e1c49641d6e9" target="_blank" rel="noopener" data-plan="12 meses" data-price="8999">Pagar</a>
           </li>
