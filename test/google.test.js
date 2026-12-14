@@ -1,26 +1,32 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {generateKeyPairSync, randomUUID, verify} from 'node:crypto';
+import {randomUUID} from 'node:crypto';
 import {googleReady,googleClient} from '../lib/google.js';
 
-const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:2048});
-const account={
-  type:'service_account', client_email:'mock@example.invalid',
-  private_key:privateKey.export({type:'pkcs8',format:'pem'}),
-  token_uri:'https://unused.invalid', sub:'unused@example.invalid'
-};
-const env={GOOGLE_SERVICE_ACCOUNT_JSON:JSON.stringify(account),CLIP_SHEET_ID:'test_sheet',CLIP_REPORTS_FOLDER:'test_folder'};
-const tokenURL='https://oauth2.googleapis.com/token';
+const account='sync-tests@sample-tests.iam.gserviceaccount.com';
+const provider='projects/123456789/locations/global/workloadIdentityPools/kurogane-clip/providers/vercel';
+const env={GOOGLE_SERVICE_ACCOUNT_EMAIL:account,GOOGLE_WIF_PROVIDER:provider,CLIP_SHEET_ID:'test_sheet',CLIP_REPORTS_FOLDER:'test_folder'};
+const tokenURL='https://sts.googleapis.com/v1/token';
+const impersonationURL='https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/'+account+':generateAccessToken';
+const context=Symbol.for('@vercel/request-context');
+const claims={exp:Math.floor(Date.now()/1000)+3600,aud:'https://vercel.com/sample-team'};
+const subject='e30.'+Buffer.from(JSON.stringify(claims)).toString('base64url')+'.mock';
+test.beforeEach(t=>{
+  const prior=globalThis[context];
+  globalThis[context]={get:()=>({headers:{'x-vercel-oidc-token':subject}})};
+  t.after(()=>{globalThis[context]=prior});
+});
 const api='/v4/spreadsheets/test_sheet';
 const body=x=>Response.json(x);
 const failure=status=>new Response('sensitive-contents',{status});
-const token=randomUUID();
+const federated=randomUUID(),token=randomUUID();
 function mockGoogle(t,handle) {
   const calls=[];
   t.mock.method(globalThis,'fetch',async(url,options)=>{
     const u=new URL(url);
     calls.push({url:u,options});
-    if(url===tokenURL)return body({access_token:token});
+    if(url===tokenURL)return body({access_token:federated});
+    if(url===impersonationURL)return body({accessToken:token});
     return handle(u,options);
   });
   return calls;
@@ -30,15 +36,19 @@ test('Valida la configuración antes de pedir tokens y no revela credenciales',a
   const calls=mockGoogle(t,()=>failure(500));
   assert.equal(googleReady(env),true);
   for(const x of [{},{...env,CLIP_SHEET_ID:'a/b'},{...env,CLIP_REPORTS_FOLDER:"a' or 'b"},
-    {...env,GOOGLE_SERVICE_ACCOUNT_JSON:'sensitive-contents'},
-    {...env,GOOGLE_SERVICE_ACCOUNT_JSON:JSON.stringify({...account,private_key:'sensitive-contents'})}]){
+    {...env,GOOGLE_SERVICE_ACCOUNT_EMAIL:undefined},
+    {...env,GOOGLE_SERVICE_ACCOUNT_EMAIL:account+'/unexpected'},
+    {...env,GOOGLE_SERVICE_ACCOUNT_EMAIL:'other@example.invalid'},
+    {...env,GOOGLE_WIF_PROVIDER:undefined},
+    {...env,GOOGLE_WIF_PROVIDER:'//iam.googleapis.com/'+provider},
+    {...env,GOOGLE_WIF_PROVIDER:provider.replace('123456789','my-project')}]){
     assert.equal(googleReady(x),false);
     await assert.rejects(googleClient(x),{message:'google-disabled'});
   }
   assert.equal(calls.length,0);
 });
 
-test('Firma JWT sin delegación y usa rangos solicitados en orden, sin fórmulas ni relleno',async t=>{
+test('Intercambia OIDC de Vercel por STS e impersona la cuenta para leer y escribir rangos en orden',async t=>{
   const calls=mockGoogle(t,u=> u.pathname.endsWith(':batchGet')?
     body({valueRanges:[{values:[[12.5,45000]]},{},{values:[['00123']]}]}):body({}));
   const ranges=["'Plan mensual'!A2:B3","Egresos!A2:A","Ventas!F1"];
@@ -49,17 +59,27 @@ test('Firma JWT sin delegación y usa rangos solicitados en orden, sin fórmulas
   assert.deepEqual(await client.read(ranges),[[[12.5,45000]],[],[['00123']]]);
   await client.write(data);
   await assert.rejects(client.write([{range:'B2',values:[[NaN]]}]),/google-invalid-write/);
-  assert.equal(calls.length,3);
-  const [auth,read,write]=calls;
+  assert.equal(calls.length,4);
+  const [auth,impersonation,read,write]=calls;
   assert.equal(auth.url.href,tokenURL);
   assert.equal(auth.options.method,'POST');
-  assert.equal(auth.options.body.get('grant_type'),'urn:ietf:params:oauth:grant-type:jwt-bearer');
-  const [header,payload,sig]=auth.options.body.get('assertion').split('.');
-  assert.deepEqual(JSON.parse(Buffer.from(header,'base64url')),{alg:'RS256',typ:'JWT'});
-  const jwt=JSON.parse(Buffer.from(payload,'base64url'));
-  assert.deepEqual(jwt,{iss:account.client_email,aud:tokenURL,iat:jwt.iat,exp:jwt.iat+3600,
-    scope:'https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/drive.readonly'});
-  assert(verify('RSA-SHA256',Buffer.from(header+'.'+payload),publicKey,Buffer.from(sig,'base64url')));
+  assert.equal(new Headers(auth.options.headers).has('Authorization'),false);
+  assert.deepEqual(Object.fromEntries(auth.options.body),{
+    grant_type:'urn:ietf:params:oauth:grant-type:token-exchange',
+    audience:'//iam.googleapis.com/'+provider,
+    scope:'https://www.googleapis.com/auth/cloud-platform',
+    requested_token_type:'urn:ietf:params:oauth:token-type:access_token',
+    subject_token_type:'urn:ietf:params:oauth:token-type:jwt',
+    subject_token:subject
+  });
+  assert.equal(impersonation.url.href,impersonationURL);
+  assert.equal(impersonation.options.method,'POST');
+  assert.equal(impersonation.options.headers.Authorization,'Bearer '+federated);
+  assert.equal(impersonation.options.headers['Content-Type'],'application/json');
+  assert.deepEqual(JSON.parse(impersonation.options.body),{
+    scope:['https://www.googleapis.com/auth/spreadsheets','https://www.googleapis.com/auth/drive.readonly'],
+    lifetime:'600s'
+  });
   assert.equal(read.url.pathname,api+'/values:batchGet');
   assert.equal(read.url.searchParams.get('valueRenderOption'),'UNFORMATTED_VALUE');
   assert.deepEqual(read.url.searchParams.getAll('ranges'),ranges);
@@ -75,12 +95,37 @@ test('Firma JWT sin delegación y usa rangos solicitados en orden, sin fórmulas
   }
 });
 
-test('Errores de identidad, acceso o lectura no filtran cuerpos ni pasan por saldos vacíos',async t=>{
+test('Distingue OIDC, STS e impersonación en logs sin filtrar tokens o respuestas privadas',async t=>{
+  const logs=[];
+  t.mock.method(console,'error',(...args)=>logs.push(args));
+  let result;
+  t.mock.method(globalThis,'fetch',async url=>result(url));
+  const badContext=t.mock.method(globalThis[context],'get',()=>{throw Error('sensitive-contents')});
+  await assert.rejects(googleClient(env),{message:'google-oidc-invalid-token'});
+  assert.equal(globalThis.fetch.mock.callCount(),0);
+  badContext.mock.restore();
+  const expected=['google-oidc-invalid-token'];
+  for(const stage of ['sts','impersonation']){
+    for(const [reason,fail] of [
+      ['http-403',()=>failure(403)],['network',()=>{throw Error('sensitive-contents')}],
+      ['invalid-token',()=>body({private:'sensitive-contents'})],
+      ['invalid-token',()=>body({access_token:' ',accessToken:' '})],
+      ['invalid-token',()=>new Response('sensitive-contents')]
+    ]){
+      result=url=>stage==='impersonation'&&url===tokenURL?body({access_token:federated}):fail();
+      const code='google-'+stage+'-'+reason;
+      await assert.rejects(googleClient(env),{message:code});
+      expected.push(code);
+    }
+  }
+  assert.deepEqual(logs,expected.map(code=>[code]));
+});
+
+test('Errores de acceso o lectura no filtran cuerpos ni pasan por saldos vacíos',async t=>{
   let result=()=>failure(401);
-  t.mock.method(globalThis,'fetch',async()=>result());
-  await assert.rejects(googleClient(env),{message:'google-http-401'});
-  result=()=>body({access_token:token});
+  mockGoogle(t,()=>result());
   const c=await googleClient(env);
+  await assert.rejects(c.read(['A1']),{message:'google-http-401'});
   result=()=>{throw new Error('sensitive-contents')};
   await assert.rejects(c.read(['A1']),{message:'google-network'});
   result=()=>body({valueRanges:[]});
@@ -117,7 +162,8 @@ test('Drive lee solo CSV y XLSX válidos de la carpeta, pagina y marca incidenci
   assert.equal(lists.length,2);
   assert.equal(lists[1].url.searchParams.get('pageToken'),'second');
   assert(lists.every(c=>c.url.searchParams.get('q').includes("'test_folder' in parents and trashed = false")));
-  assert(calls.slice(1).every(c=>c.url.origin==='https://www.googleapis.com'));
+  assert(calls.slice(2).every(c=>c.url.origin==='https://www.googleapis.com'&&
+    c.options.headers.Authorization==='Bearer '+token&&!c.options.method));
 });
 
 test('Drive interrumpe búsquedas parciales y ciclos de paginación',async t=>{

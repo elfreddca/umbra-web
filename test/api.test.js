@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {generateKeyPairSync} from 'node:crypto';
 import {notice,clipClient,amount,planOf,localSerial} from '../lib/clip.js';
 import webhook from '../api/clip/webhook.js';
 import conciliar from '../api/clip/conciliar.js';
@@ -73,13 +72,15 @@ test('Endpoints reject unsupported input and missing credentials without touchin
 });
 test('Simulated Postback to Google, protected daily job and public capacity flags',async t=>{
   const saved=process.env;
-  const {privateKey}=generateKeyPairSync('rsa',{modulusLength:2048});
-  process.env={...env,GOOGLE_SERVICE_ACCOUNT_JSON:JSON.stringify({type:'service_account',client_email:'example@example.test',
-    private_key:privateKey.export({format:'pem',type:'pkcs8'})}),CLIP_SHEET_ID:'sheet',CLIP_REPORTS_FOLDER:'folder',CRON_SECRET:'test-cron'};
+  process.env={...env,GOOGLE_SERVICE_ACCOUNT_EMAIL:'sync-tests@sample-tests.iam.gserviceaccount.com',
+    GOOGLE_WIF_PROVIDER:'projects/123456789/locations/global/workloadIdentityPools/kurogane-clip/providers/vercel',
+    CLIP_SHEET_ID:'sheet',CLIP_REPORTS_FOLDER:'folder',CRON_SECRET:'test-cron'};
   const sym=Symbol.for('@vercel/request-context');
   const prior=globalThis[sym];
   const promises=[],writes=[];
-  globalThis[sym]={get:()=>({waitUntil:p=>promises.push(p)})};
+  const claims={exp:Math.floor(Date.now()/1000)+3600,aud:'https://vercel.com/sample-team'};
+  const subject='e30.'+Buffer.from(JSON.stringify(claims)).toString('base64url')+'.mock';
+  globalThis[sym]={get:()=>({headers:{'x-vercel-oidc-token':subject},waitUntil:p=>promises.push(p)})};
   t.after(()=>{process.env=saved;globalThis[sym]=prior;});
   let summary=[[20,19],[10,10]];
   t.mock.method(globalThis,'fetch',async (url,opts)=>{
@@ -88,7 +89,15 @@ test('Simulated Postback to Google, protected daily job and public capacity flag
       assert.ok(!opts.method||opts.method==='GET');
       return Response.json(u.pathname==='/payments'?{items:[paid]}:{item:paid});
     }
-    if(u.hostname==='oauth2.googleapis.com')return Response.json({access_token:'local'});
+    if(u.hostname==='sts.googleapis.com'){
+      assert.equal(opts.body.get('subject_token'),subject);
+      return Response.json({access_token:'mock-federated'});
+    }
+    if(u.hostname==='iamcredentials.googleapis.com'){
+      assert.equal(opts.headers.Authorization,'Bearer mock-federated');
+      return Response.json({accessToken:'mock-service-account'});
+    }
+    assert.equal(opts.headers.Authorization,'Bearer mock-service-account');
     if(u.hostname==='www.googleapis.com')return Response.json({files:[]});
     assert.equal(u.hostname,'sheets.googleapis.com');
     if(u.pathname.endsWith('values:batchGet'))return Response.json({valueRanges:u.searchParams.getAll('ranges').map(r=>({values:r==='Resumen!C24:D25'?summary:[]}))});
