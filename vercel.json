@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [{"source":"/postback","destination":"/api/clip/webhook"}],
   "crons": [{"path":"/api/clip/conciliar","schedule":"0 10 * * *"}],
   "functions": {
     "api/clip/conciliar.js":{"maxDuration":240},

@@ -5,13 +5,18 @@ import {sync} from '../../lib/ledger.js';
 
 async function verify(event){
   const item=await clipClient().payment(event);
-  if(item) await sync(await googleClient(),[item]);
+  if (!item) return;
+  await sync(await googleClient(),[item]);
+  // No identifiers, payment fields, or customer data in production logs.
+  console.info('Clip receipt verified and reconciled');
 }
 
 export default async function webhook(req,res) {
   res.setHeader('Cache-Control','no-store');
+  // An HTTP availability probe must never look up a payment or change the sheet.
+  if(req.method==='GET'||req.method==='HEAD') return res.status(200).end();
   if(req.method!=='POST'){
-    res.setHeader('Allow','POST');
+    res.setHeader('Allow','GET, HEAD, POST');
     return res.status(405).end();
   }
   if(Number(req.headers['content-length'])>65536) return res.status(413).end();

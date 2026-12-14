@@ -60,7 +60,10 @@ test('Endpoints reject unsupported input and missing credentials without touchin
   process.env={CRON_SECRET:'test-cron'};
   t.after(()=>{process.env=saved;});
   t.mock.method(globalThis,'fetch',async()=>{throw Error('unexpected network');});
-  assert.equal((await run(webhook,'GET')).code,405);
+  for(const method of ['GET','HEAD']) assert.equal((await run(webhook,method,paid)).code,200);
+  assert.equal((await run(webhook,'PUT')).code,405);
+  assert.equal((await run(webhook,'POST',{payment_request_detail:{status_description:'Cancelled'}})).code,200);
+  assert.equal((await run(webhook,'POST',{payment_request_detail:{status_description:'Paid'}})).code,400);
   assert.equal((await run(webhook,'POST','{')).code,400);
   assert.equal((await run(webhook,'POST',{}, {'content-type':'text/html'})).code,415);
   assert.equal((await run(webhook,'POST',{}, {'content-length':'100000'})).code,413);

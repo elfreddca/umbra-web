@@ -170,3 +170,19 @@ test('Sync lee y aplica los cambios dentro del bloqueo. Reintentar un webhook no
   assert.equal(writes,1);
   assert.equal(locked,false);
 });
+
+test('La ausencia de movimientos no acredita cero egresos. Una venta desglosada no se duplica al reintentar',async()=>{
+  const noData=await reportsFrom([]);
+  const sales=run(blank(),[payment()],report());
+  const second=run(sales,[payment()],noData);
+  assert.deepEqual(second[0][0].slice(5,10),[100,3.6,.58,0,95.82]);
+  assert.equal(second[0].length,1);
+  assert.equal(second[3][0][3],'Con pendientes');
+  assert.ok(second[3].some(row=>row[2]==='Cuenta Digital'));
+  const csv=Buffer.from('ID,Fecha,Tipo,Concepto,Importe\nref-1,01/12/2026,Compra,Material,105.34\nref-2,02/12/2026,Traspaso propio,Entre cuentas,250');
+  const sample=await reportsFrom([{buffer:csv,name:'prueba.csv'}]);
+  const check=run(run(second,[payment()],sample),[payment()],sample);
+  assert.equal(check[1].length,2);
+  assert.equal(check[1].filter(row=>row[2]==='Egreso').reduce((n,row)=>n+row[4],0),105.34);
+  assert.equal(check[3][0][3],'Conciliado');
+});
