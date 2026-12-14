@@ -323,6 +323,23 @@ html{scroll-padding-top:110px}
 /* PC: la foto del antes y después no se recorta ni crece de más (en celular se queda igual) */
 @media (min-width:900px){.coach>.cambio img{aspect-ratio:auto;width:auto;max-width:100%;max-height:min(68vh,560px);margin:0 auto}.coach>.cambio figcaption{text-align:center}}
 @media (min-width:980px){.dos-planes{grid-template-columns:1fr 1fr;align-items:start}}
+
+/* Preventa de coaching. La selección de inicio se mantiene solo en esta página. */
+[data-preventa][hidden],#planes [hidden]{display:none}
+#preventa-enero{margin-top:24px;padding:18px clamp(16px,3vw,28px);background:var(--carbon);border:1px solid var(--linea);border-left:3px solid #E3C37A;border-radius:6px}
+#preventa-enero .fila{color:#E3C37A}
+#preventa-enero h3{margin:8px 0;font-size:clamp(1.12rem,2.1vw,1.48rem);text-wrap:balance}
+#preventa-enero p:last-child{max-width:79ch;color:var(--humo);font-size:.92rem}
+.km-inicio{margin:18px 0}
+.km-inicio label{display:block;font-weight:600}
+.km-inicio select{display:block;width:100%;max-width:100%;min-width:0;margin:8px 0;padding:10px 8px;border:1px solid var(--humo);border-radius:4px;background:var(--negro);color:var(--blanco);font:400 1rem/1.4 var(--texto);min-height:48px}
+.km-inicio p,.km-recibo{font-size:.85rem;color:var(--humo);overflow-wrap:anywhere}
+.km-inicio a,.km-recibo a,.km-inicio strong{color:var(--blanco)}
+.km-recibo{grid-column:1/-1;padding-top:4px}
+.plan-c .tarifa .btn{white-space:normal;text-align:center;line-height:1.4;padding:.8em 1em}
+.tarifa .km-elegir{background:transparent;color:var(--blanco);border-color:var(--humo);cursor:pointer}
+.km-espera{border-left:2px solid #E3C37A;padding-left:12px}
+.km-espera a{display:inline-block;padding:10px 0;font-size:.95rem}
 </style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3FWDD702DH"></script>
@@ -460,8 +477,15 @@ html{scroll-padding-top:110px}
     <h2>Estudiantes <b>o Pro</b></h2>
     <p class="entrada">En los dos tu plan lo hago yo y es solo para ti, en Kurogane Method App. Lo que cambia es qué tan seguido reviso tu proceso.</p>
 
+    <div id="preventa-enero" data-preventa hidden>
+      <p class="fila">Preventa · Enero 2027</p>
+      <h3>Aparta hoy y elige cuándo empezar.</h3>
+      <p>Paga hoy el paquete completo y elige cualquier día del 1 al 31 de enero de 2027. Tu plan cuenta desde ese día. Después de pagar, confirma tu fecha por DM. La preventa cierra el 31 de diciembre de 2026, hora de Monterrey.</p>
+    </div>
+    <noscript><p class="pago">Los botones de pago son para el inicio habitual. Si quieres otra fecha, consulta la disponibilidad <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> antes de pagar.</p></noscript>
+
     <div class="dos-planes">
-      <article class="plan-c" id="estudiantes">
+      <article class="plan-c" id="estudiantes" data-cupo-enero="abierto">
         <span class="sello">Estudiantes</span>
         <h3 class="plan-nombre">Para quien estudia</h3>
         <ul class="puntos">
@@ -469,24 +493,40 @@ html{scroll-padding-top:110px}
           <li><b>1 revisión al mes</b> con sus ajustes</li>
           <li>Dudas en grupo</li>
         </ul>
-        <p class="pago" id="verificacion-estudiantes"><strong>Antes de pagar:</strong> este plan es solo para estudiantes con credencial o constancia vigente. Cupo total: 20 lugares entre los dos planes.</p>
-        <p class="pago"><strong>Después de pagar:</strong> <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener"><strong><u>escríbeme por Instagram (@el.freddca)</u></strong></a> con la palabra «Estudiantes» y el folio de tu recibo de Clip. Si es tu primer mensaje, espera a que acepte tu solicitud. Luego mándame por privado una foto de tu credencial o constancia. Deja visibles tu nombre, escuela y vigencia; tapa tu CURP, matrícula y domicilio.</p>
+        <p class="pago" id="verificacion-estudiantes"><strong>Antes de pagar:</strong> este plan es solo para estudiantes con credencial o constancia vigente. Estudiantes tiene un cupo total de 20 personas entre las opciones de 3 y 6 meses.</p>
+        <p class="pago"><strong>Después de pagar:</strong> <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener"><strong><u>escríbeme por Instagram (@el.freddca)</u></strong></a> con la palabra «Estudiantes» y el folio de tu recibo de Clip. Si es tu primer mensaje, espera a que acepte tu solicitud. Luego mándame por privado una foto de tu credencial o constancia. Deja visibles tu nombre, escuela y vigencia. Tapa tu CURP, matrícula y domicilio.</p>
+        <div class="km-inicio" data-preventa hidden>
+          <label for="inicio-estudiantes">¿Cuándo quieres empezar?</label>
+          <select id="inicio-estudiantes" aria-describedby="ayuda-estudiantes" autocomplete="off" required>
+            <option value="" disabled>Elige tu inicio</option>
+            <option value="ahora">Inicio habitual (48 h)</option>
+            <optgroup label="Preventa · Enero de 2027"></optgroup>
+          </select>
+          <div id="ayuda-estudiantes" aria-live="polite">
+            <p class="km-ayuda">En preventa pagas hoy el total y tu plan cuenta desde el día de enero que elijas. La fecha solo se muestra aquí. <strong>Confírmala por DM tras pagar.</strong> Mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> tu plan, duración, fecha y folio de Clip.</p>
+            <p class="km-espera" hidden><strong>Se agotó la preventa de Estudiantes.</strong> Para la lista de espera, escríbeme «ENERO Estudiantes» <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a>. No necesitas pagar.</p>
+          </div>
+        </div>
         <ul class="tarifas">
           <li class="tarifa">
             <div class="t-nombre"><h4>3 meses</h4><span class="fila">Equivale a $633 al mes</span></div>
             <div class="t-precio"><span class="monto">$1,899 <small>MXN</small></span></div>
-            <a class="btn btn-claro" href="https://pago.clip.mx/v3/9205b8d7-187d-4043-97fa-f0623cecc283" target="_blank" rel="noopener">Pagar</a>
+            <a class="btn btn-claro" href="https://pago.clip.mx/v3/9205b8d7-187d-4043-97fa-f0623cecc283" target="_blank" rel="noopener" data-km-plan="Estudiantes · 3 meses" aria-label="Pagar Estudiantes, 3 meses, con Clip en otra pestaña">Pagar</a>
+            <p class="km-recibo" hidden>Al terminar el pago, confirma tu inicio por DM. Mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> <strong></strong> y tu folio de Clip.</p>
+            <button class="btn km-elegir" type="button" hidden>Elegir inicio</button>
           </li>
           <li class="tarifa recomendada">
             <div class="t-nombre"><h4>6 meses</h4><span class="fila">Equivale a $600 al mes</span></div>
             <div class="t-precio"><span class="monto">$3,599 <small>MXN</small></span></div>
-            <a class="btn btn-claro" href="https://pago.clip.mx/v3/ba7c40e4-19f4-4afe-975a-9473ec22a774" target="_blank" rel="noopener">Pagar</a>
+            <a class="btn btn-claro" href="https://pago.clip.mx/v3/ba7c40e4-19f4-4afe-975a-9473ec22a774" target="_blank" rel="noopener" data-km-plan="Estudiantes · 6 meses" aria-label="Pagar Estudiantes, 6 meses, con Clip en otra pestaña">Pagar</a>
+            <p class="km-recibo" hidden>Al terminar el pago, confirma tu inicio por DM. Mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> <strong></strong> y tu folio de Clip.</p>
+            <button class="btn km-elegir" type="button" hidden>Elegir inicio</button>
           </li>
         </ul>
-        <p class="pago">Después de tu pago, en 48 h tienes tu plan en la app.</p>
+        <p class="pago">Con el inicio habitual, tienes tu plan en la app en las 48 h siguientes al pago.</p>
       </article>
 
-      <article class="plan-c recomendado" id="pro">
+      <article class="plan-c recomendado" id="pro" data-cupo-enero="abierto">
         <span class="sello">Pro</span>
         <h3 class="plan-nombre">Atención 1 a 1</h3>
         <ul class="puntos">
@@ -494,29 +534,50 @@ html{scroll-padding-top:110px}
           <li><b>Revisión cada semana</b> y los ajustes que pida tu progreso</li>
           <li>Dudas directo conmigo por Telegram</li>
         </ul>
+        <div class="km-inicio" data-preventa hidden>
+          <p style="margin-bottom:12px"><strong>Pro tiene un cupo total de 10 personas</strong> entre las cuatro duraciones.</p>
+          <label for="inicio-pro">¿Cuándo quieres empezar?</label>
+          <select id="inicio-pro" aria-describedby="ayuda-pro" autocomplete="off" required>
+            <option value="" disabled>Elige tu inicio</option>
+            <option value="ahora">Inicio habitual (48 h)</option>
+            <optgroup label="Preventa · Enero de 2027"></optgroup>
+          </select>
+          <div id="ayuda-pro" aria-live="polite">
+            <p class="km-ayuda">En preventa pagas hoy el total y tu plan cuenta desde el día de enero que elijas. La fecha solo se muestra aquí. <strong>Confírmala por DM tras pagar.</strong> Mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> tu plan, duración, fecha y folio de Clip.</p>
+            <p class="km-espera" hidden><strong>Se agotó la preventa de Pro.</strong> Para la lista de espera, escríbeme «ENERO Pro» <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a>. No necesitas pagar.</p>
+          </div>
+        </div>
         <ul class="tarifas">
           <li class="tarifa">
             <div class="t-nombre"><h4>1 mes</h4></div>
             <div class="t-precio"><span class="monto">$1,199 <small>MXN</small></span></div>
-            <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/24553b61-e7d2-4e30-814f-9fb173fac1e4" target="_blank" rel="noopener" data-plan="1 mes" data-price="1199">Pagar</a>
+            <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/24553b61-e7d2-4e30-814f-9fb173fac1e4" target="_blank" rel="noopener" data-plan="1 mes" data-price="1199" data-km-plan="Pro · 1 mes" aria-label="Pagar Pro, 1 mes, con Clip en otra pestaña">Pagar</a>
+            <p class="km-recibo" hidden>Al terminar el pago, confirma tu inicio por DM. Mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> <strong></strong> y tu folio de Clip.</p>
+            <button class="btn km-elegir" type="button" hidden>Elegir inicio</button>
           </li>
           <li class="tarifa">
             <div class="t-nombre"><h4>3 meses</h4><span class="fila">Ahorras 17%</span></div>
             <div class="t-precio"><span class="monto">$2,999 <small>MXN</small></span></div>
-            <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/e52eb42e-6fb8-42f2-94c9-79c9cb21abdc" target="_blank" rel="noopener" data-plan="3 meses" data-price="2999">Pagar</a>
+            <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/e52eb42e-6fb8-42f2-94c9-79c9cb21abdc" target="_blank" rel="noopener" data-plan="3 meses" data-price="2999" data-km-plan="Pro · 3 meses" aria-label="Pagar Pro, 3 meses, con Clip en otra pestaña">Pagar</a>
+            <p class="km-recibo" hidden>Al terminar el pago, confirma tu inicio por DM. Mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> <strong></strong> y tu folio de Clip.</p>
+            <button class="btn km-elegir" type="button" hidden>Elegir inicio</button>
           </li>
           <li class="tarifa recomendada">
             <div class="t-nombre"><h4>6 meses</h4><span class="fila">Recomendado · Ahorras 31%</span></div>
             <div class="t-precio"><span class="monto">$4,999 <small>MXN</small></span></div>
-            <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/60203e0d-c806-42c9-bb7e-191015b90825" target="_blank" rel="noopener" data-plan="6 meses" data-price="4999">Pagar</a>
+            <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/60203e0d-c806-42c9-bb7e-191015b90825" target="_blank" rel="noopener" data-plan="6 meses" data-price="4999" data-km-plan="Pro · 6 meses" aria-label="Pagar Pro, 6 meses, con Clip en otra pestaña">Pagar</a>
+            <p class="km-recibo" hidden>Al terminar el pago, confirma tu inicio por DM. Mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> <strong></strong> y tu folio de Clip.</p>
+            <button class="btn km-elegir" type="button" hidden>Elegir inicio</button>
           </li>
           <li class="tarifa">
             <div class="t-nombre"><h4>12 meses</h4><span class="fila">Ahorras 37%</span><p class="t-beneficio">Incluye una videollamada 1 a 1 al mes.</p></div>
             <div class="t-precio"><span class="monto">$8,999 <small>MXN</small></span></div>
-            <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/0ee79e9c-ca3a-4ab2-bb9c-e1c49641d6e9" target="_blank" rel="noopener" data-plan="12 meses" data-price="8999">Pagar</a>
+            <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/0ee79e9c-ca3a-4ab2-bb9c-e1c49641d6e9" target="_blank" rel="noopener" data-plan="12 meses" data-price="8999" data-km-plan="Pro · 12 meses" aria-label="Pagar Pro, 12 meses, con Clip en otra pestaña">Pagar</a>
+            <p class="km-recibo" hidden>Al terminar el pago, confirma tu inicio por DM. Mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> <strong></strong> y tu folio de Clip.</p>
+            <button class="btn km-elegir" type="button" hidden>Elegir inicio</button>
           </li>
         </ul>
-        <p class="pago">Pago seguro con Clip, con tarjeta de débito o crédito y <strong>meses sin intereses</strong> con tarjetas participantes. Empiezas en 48 h.</p>
+        <p class="pago">Pago seguro con Clip, con tarjeta de débito o crédito y <strong>meses sin intereses</strong> con tarjetas participantes. Con el inicio habitual, empiezas en 48 h.</p>
         <p class="pago"><strong>Compromiso:</strong> si no cumples mínimo 3 check-ins al mes y el registro de tus datos, se puede dar de baja tu plan sin reembolso.</p>
       </article>
     </div>
@@ -566,7 +627,8 @@ html{scroll-padding-top:110px}
       </details>
       <details>
         <summary>¿Cómo empiezo?</summary>
-        <p>En Pro pagas y en 48 h tienes tu plan en la app. En Estudiantes pagas sin agendar y <a href="#verificacion-estudiantes"><u>me mandas tu comprobante de estudiante por Instagram</u></a> para verificarlo.</p>
+        <p data-preventa hidden><strong>Preventa de enero de 2027.</strong> Elige en <a href="#planes"><u>Planes</u></a> el día que prefieras del 1 al 31 de enero. Paga el paquete completo a más tardar el 31 de diciembre de 2026 (hora de Monterrey). Después, mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> tu plan, duración, fecha de inicio y folio de Clip. Tu vigencia comienza el día que elegiste. Para Estudiantes también necesito tu comprobante vigente.</p>
+        <p><strong>Inicio habitual.</strong> En Pro pagas y en 48 h tienes tu plan en la app. En Estudiantes pagas sin agendar y <a href="#verificacion-estudiantes"><u>me mandas tu comprobante de estudiante por Instagram</u></a> para verificarlo.</p>
       </details>
       <details>
         <summary>¿Qué comprobante necesito para Estudiantes?</summary>
@@ -620,6 +682,104 @@ if (Date.now() >= Date.parse('2027-01-01T00:00:00-06:00')) { document.querySelec
 document.querySelectorAll('.pp-pay').forEach(a => a.addEventListener('click', () => {
   if (typeof gtag === 'function') gtag('event', 'begin_checkout', { currency: 'MXN', value: Number(a.dataset.price), items: [{ item_name: a.dataset.item || 'Coaching 1:1 ' + a.dataset.plan }] });
 }));
+</script>
+<script>
+(function preventaEnero() {
+  const cierre = Date.parse('2027-01-01T00:00:00-06:00'); // Monterrey
+
+  const planes = [...document.querySelectorAll('[data-cupo-enero]')];
+  const selects = document.querySelectorAll('.km-inicio select');
+  const pagos = document.querySelectorAll('[data-km-plan]');
+  const promo = document.querySelectorAll('[data-preventa]');
+  const enero = new URLSearchParams(location.search).get('enero') === '1';
+  let agotados = {}, revision = 0, elegido = false, timer;
+  const agotado = plan => plan.dataset.cupoEnero === 'agotado' || agotados[plan.id] === true;
+  const inicioInicial = () => enero || planes.some(agotado) ? '' : 'ahora';
+  async function consultarCupos() {
+    const consulta = ++revision;
+    if (Date.now() >= cierre || typeof window.fetch !== 'function') return;
+    try {
+      const r = await fetch('/api/clip/cupos', {
+        cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error'
+      });
+      if (!r.ok) return;
+      const datos = await r.json();
+      if (consulta !== revision || Date.now() >= cierre || !datos ||
+          !planes.every(p => typeof datos[p.id] === 'boolean')) return;
+      agotados = datos;
+      elegir(elegido ? selects[0].value : inicioInicial());
+    } catch {
+      // Sin respuesta válida se conservan los cierres manuales y el último estado conocido.
+    }
+  }
+  function elegir(fecha) {
+    const reserva = fecha && fecha !== 'ahora';
+    const dia = Number(fecha.slice(-2));
+    const cambia = [...selects].some(s => s.value !== fecha);
+    selects.forEach(s => { s.value = fecha; });
+    planes.forEach(plan => {
+      plan.querySelector('optgroup').disabled = agotado(plan);
+      const espera = agotado(plan) && fecha !== 'ahora';
+      plan.querySelector('.km-ayuda').hidden = espera;
+      plan.querySelector('.km-espera').hidden = !espera;
+      plan.querySelector('.tarifas').hidden = espera;
+      plan.querySelectorAll('p.pago:not(#verificacion-estudiantes)').forEach(p => { p.hidden = espera; });
+      plan.querySelectorAll('[data-km-plan]').forEach(a => {
+        a.hidden = !fecha || espera;
+        const aviso = a.nextElementSibling;
+        if (cambia || !reserva || espera) aviso.hidden = true;
+        aviso.nextElementSibling.hidden = !!fecha || espera;
+        const accion = reserva ? 'Pagar · Inicio ' + dia + ' ene' : 'Pagar';
+        a.textContent = accion;
+        a.setAttribute('aria-label', accion + ', ' + a.dataset.kmPlan + ', con Clip en otra pestaña');
+      });
+    });
+  }
+  function vigencia() {
+    clearTimeout(timer);
+    const ms = cierre - Date.now();
+    promo.forEach(n => { n.hidden = ms <= 0; });
+    if (ms <= 0) elegir('ahora');
+    else timer = setTimeout(vigencia, Math.min(ms, 2147483647));
+  }
+  selects.forEach(s => {
+    const grupo = s.querySelector('optgroup');
+    for (let dia = 1; dia <= 31; dia++) {
+      grupo.append(new Option(dia + ' de enero de 2027', '2027-01-' + String(dia).padStart(2, '0')));
+    }
+    s.addEventListener('change', () => {
+      elegido = true;
+      elegir(s.value);
+    });
+  });
+  document.querySelectorAll('.km-elegir').forEach(b => b.addEventListener('click', () => {
+    const s = b.closest('[data-cupo-enero]').querySelector('select');
+    s.focus();
+    s.reportValidity();
+  }));
+  pagos.forEach(a => a.addEventListener('click', e => {
+    const inicio = selects[0].value;
+    if (inicio === 'ahora') return;
+    if (!inicio || agotado(a.closest('[data-cupo-enero]')) || Date.now() >= cierre) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      vigencia();
+      return;
+    }
+    const recibo = a.nextElementSibling;
+    recibo.querySelector('strong').textContent = '«' + a.dataset.kmPlan + ' · ' + Number(inicio.slice(-2)) + ' de enero de 2027»';
+    recibo.hidden = false;
+  }, true));
+  elegir(inicioInicial());
+  window.addEventListener('pagehide', () => { revision++; });
+  window.addEventListener('pageshow', e => {
+    vigencia();
+    if (e.persisted) consultarCupos();
+  });
+  document.addEventListener('visibilitychange', vigencia);
+  vigencia();
+  consultarCupos();
+})();
 </script>
 </body>
 </html>

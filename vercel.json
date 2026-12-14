@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [{"path":"/api/clip/conciliar","schedule":"0 10 * * *"}],
+  "functions": {
+    "api/clip/conciliar.js":{"maxDuration":240},
+    "api/clip/webhook.js":{"maxDuration":60}
+  },
+  "headers": [
+    {"source":"/api/clip/(.*)","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]}
+  ]
+}
