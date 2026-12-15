@@ -63,7 +63,7 @@ h1 b,h2 b{font-weight:800}
 
 /* Los dos productos: tarjeta con borde y luz de su color */
 .productos{display:grid;gap:20px;padding-bottom:clamp(56px,8vw,96px)}
-.producto{padding:clamp(20px,4vw,36px);border:1px solid var(--linea);border-top:4px solid var(--color);border-radius:8px;background:radial-gradient(90% 50% at 50% 18%,color-mix(in srgb,var(--color) 16%,transparent),transparent 70%),var(--carbon)}
+.producto{min-width:0;padding:clamp(20px,4vw,36px);border:1px solid var(--linea);border-top:4px solid var(--color);border-radius:8px;background:radial-gradient(90% 50% at 50% 18%,color-mix(in srgb,var(--color) 16%,transparent),transparent 70%),var(--carbon)}
 .producto-cabeza{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .etiqueta{padding:8px 14px;border-radius:999px;background:var(--color);color:var(--negro);font:800 .7rem/1 var(--titulo);letter-spacing:.14em;text-transform:uppercase}
 .producto-cabeza .fila{color:var(--color)}
@@ -78,7 +78,20 @@ h1 b,h2 b{font-weight:800}
 .monto{font:300 2.5rem/1 var(--titulo);letter-spacing:-.03em;white-space:nowrap}
 .monto s{margin-right:.2em;font-size:.5em;color:var(--humo)}
 .monto small{font:500 .6rem/1 var(--titulo);letter-spacing:.12em;color:var(--humo)}
-.compra .btn{flex:1 1 220px}
+.compra .btn{flex:1 1 220px;min-width:0;white-space:normal;text-align:center;line-height:1.4}
+.ayuda-pago{margin-top:6px;font-size:.88rem;color:var(--humo)}
+.ayuda-pago summary{padding:12px 0;cursor:pointer;color:var(--color)}
+.ayuda-pago a{color:var(--blanco);text-underline-offset:3px}
+.ayuda-pago button{margin:10px 0;padding:0 14px;min-height:44px;border:1px solid var(--color);border-radius:4px;color:var(--color);background:transparent;font:inherit;cursor:pointer}
+.ayuda-pago [role=status]{color:var(--blanco);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+@media (max-width:380px){
+  .producto{padding:16px}
+  .producto-cabeza{flex-wrap:wrap}
+  .datos li{padding:10px 4px;font-size:.74rem}
+  .nav{gap:8px}
+  .marca{font-size:.68rem}
+  .nav .btn{padding:0 .7em;font-size:.56rem}
+}
 .mas{margin-top:18px;border-top:1px solid var(--linea)}
 .mas summary{display:flex;justify-content:space-between;padding:16px 0 4px;font:600 .8rem/1.3 var(--titulo);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;list-style:none}
 .mas summary::-webkit-details-marker{display:none}
@@ -147,8 +160,15 @@ h1 b,h2 b{font-weight:800}
     <p class="para">Para hombres sanos que ya entrenan con pesas y quieren un plan claro para ganar músculo. En 12 semanas, lo habitual en los estudios es ganar de 1 a 2.5 kg de masa magra.</p>
     <div class="compra">
       <span class="monto" data-enero="$498 <small>MXN</small>"><s>$498</s> $399 <small>MXN</small></span>
-      <a class="btn btn-color pago-link" href="https://payhip.com/b/7hO0o" target="_blank" rel="noopener" data-item="Protocolo Hombres">Comprar · Hombres</a>
+      <a class="btn btn-color pago-link" href="https://payhip.com/buy?link=7hO0o" data-item="Protocolo Hombres">Comprar · Hombres</a>
     </div>
+    <details class="ayuda-pago">
+      <summary>¿No abre el pago?</summary>
+      <p>Si vienes de Instagram, copia el enlace y ábrelo en Safari o Chrome.</p>
+      <button type="button" hidden>Copiar enlace de pago</button>
+      <p role="status"></p>
+      <p>También puedes <a href="https://payhip.com/b/7hO0o">ver Hipertrofia en Payhip</a> y tocar «Buy Now».</p>
+    </details>
     <details class="mas">
       <summary>Qué incluye</summary>
       <ul class="incluye">
@@ -174,8 +194,15 @@ h1 b,h2 b{font-weight:800}
     <p class="para">Para mujeres sanas que ya entrenan con pesas y quieren darle prioridad al glúteo y a la pierna. En 12 semanas, una estimación realista es de 0.5 a 1.5 kg de masa magra.</p>
     <div class="compra">
       <span class="monto" data-enero="$498 <small>MXN</small>"><s>$498</s> $399 <small>MXN</small></span>
-      <a class="btn btn-color pago-link" href="https://payhip.com/b/Vg6Qr" target="_blank" rel="noopener" data-item="Protocolo Mujeres">Comprar · Mujeres</a>
+      <a class="btn btn-color pago-link" href="https://payhip.com/buy?link=Vg6Qr" data-item="Protocolo Mujeres">Comprar · Mujeres</a>
     </div>
+    <details class="ayuda-pago">
+      <summary>¿No abre el pago?</summary>
+      <p>Si vienes de Instagram, copia el enlace y ábrelo en Safari o Chrome.</p>
+      <button type="button" hidden>Copiar enlace de pago</button>
+      <p role="status"></p>
+      <p>También puedes <a href="https://payhip.com/b/Vg6Qr">ver Glúteo y pierna en Payhip</a> y tocar «Buy Now».</p>
+    </details>
     <details class="mas">
       <summary>Qué incluye</summary>
       <ul class="incluye">
@@ -215,7 +242,8 @@ h1 b,h2 b{font-weight:800}
       <details><summary>¿Cómo me llega?</summary><p>Al pagar te llega a tu correo el enlace para descargar el PDF, que está hecho para leerse en el celular.</p></details>
       <details><summary>¿Es personalizado?</summary><p>No. Es la misma guía para todos los que la adquieren, ya que no conoce tus cargas, tus lesiones ni tu horario. Si quieres que se ajuste a ti, eso es el coaching 1:1.</p></details>
       <details><summary>¿Necesito experiencia?</summary><p>Sí: es para personas sanas que ya entrenan con pesas y conocen los ejercicios básicos.</p></details>
-      <details><summary>¿Cómo puedo pagar?</summary><p>Con tarjeta de débito o crédito, en un pago único y seguro con Stripe.</p></details>
+      <details><summary>¿Cómo puedo pagar?</summary><p>Toca «Comprar» para ir a Payhip. Escribe el correo donde quieres recibir el PDF, completa los datos de tu tarjeta en Stripe, revisa el total y toca «Buy Now» para confirmar el pago único.</p></details>
+      <details><summary>¿Ves un cargo y no te llegó el PDF?</summary><p>Revisa tu correo y la carpeta de spam. Si el cargo aparece pendiente o confirmado, evita pagar de nuevo. <a href="https://ig.me/m/el.freddca">Escríbeme por Instagram</a> con la fecha y el nombre del protocolo, sin enviar datos de tu tarjeta.</p></details>
     </div>
     <p class="coaching">¿Quieres tu rutina, tu comida y la revisión de tu proceso hechas para ti? <a href="../#planes">Conoce el coaching 1:1</a></p>
   </div>
@@ -226,11 +254,26 @@ h1 b,h2 b{font-weight:800}
 
 <script>
 // Desde el 1 de enero (hora del centro de México) el precio queda en $498, igual que en Payhip
-if (Date.now() >= Date.parse('2027-01-01T00:00:00-06:00')) document.querySelectorAll('[data-enero]').forEach(e => { if (e.dataset.enero) e.innerHTML = e.dataset.enero; else e.remove(); });
-// Analytics: inicio de pago de cada protocolo
-document.querySelectorAll('.pago-link').forEach(a => a.addEventListener('click', () => {
-  if (typeof gtag === 'function') gtag('event', 'begin_checkout', { currency: 'MXN', value: 399, items: [{ item_name: a.dataset.item }] });
-}));
+const precioRegular = Date.now() >= Date.parse('2027-01-01T00:00:00-06:00');
+if (precioRegular) document.querySelectorAll('[data-enero]').forEach(e => { if (e.dataset.enero) e.innerHTML = e.dataset.enero; else e.remove(); });
+// La compra es un enlace normal, incluso sin JavaScript o sin acceso al portapapeles.
+document.querySelectorAll('.producto').forEach(producto => {
+  const pago = producto.querySelector('.pago-link');
+  pago.addEventListener('click', () => {
+    if (typeof gtag === 'function') gtag('event', 'begin_checkout', { currency: 'MXN', value: precioRegular ? 498 : 399, items: [{ item_name: pago.dataset.item }] });
+  });
+  const copiar = producto.querySelector('.ayuda-pago button');
+  const estado = producto.querySelector('.ayuda-pago [role=status]');
+  copiar.hidden = false;
+  copiar.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(pago.href);
+      estado.textContent = 'Enlace copiado. Pégalo en Safari o Chrome.';
+    } catch {
+      estado.textContent = pago.href;
+    }
+  });
+});
 </script>
 </body>
 </html>
