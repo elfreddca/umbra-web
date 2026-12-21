@@ -41,12 +41,13 @@ test('90 days in 720-hour windows, pagination, duplicate boundaries and conflict
   await assert.rejects(clipClient(env,async()=>({items:[{...paid,status:'Refunded'},paid]})).history(now),/receipt-conflict/);
   await assert.rejects(clipClient(env,async()=>({items:[paid],meta:{pagination_token:'repeat'}})).history(now),/clip-pagination/);
 });
-test('Recognize both current and previous six-month student links',()=>{
-  for (const id of ['2609baa6-5af3-436c-9dab-bfbc77cc7f8f','ba7c40e4-19f4-4afe-975a-9473ec22a774']) {
+test('Recognize current student links and the previous six-month link',()=>{
+  for (const id of [uuid,'2609baa6-5af3-436c-9dab-bfbc77cc7f8f','9e113427-b2ca-4695-ac2b-eaed947fd93b','ba7c40e4-19f4-4afe-975a-9473ec22a774']) {
     assert.equal(planOf({payment_link_id:id}),'Estudiantes');
     assert.equal(planOf({payment_request_id:id}),'Estudiantes');
   }
   assert.equal(planOf({total:3199}),'');
+  assert.equal(planOf({total:5499}),'');
 });
 test('No package from price alone. Validate pesos and local dates',()=>{
   assert.equal(planOf({total:1899}),'');
