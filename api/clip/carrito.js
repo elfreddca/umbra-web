@@ -5,7 +5,6 @@ import {cart,checkout,fingerprint,validInput} from '../../lib/cart.js';
 export default async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
   if(req.method!=='POST')return res.status(405).end();
-  if(req.headers['x-km-check']==='1')console.info('cart request',typeof req.body,Buffer.isBuffer(req.body),req.headers['content-type']==='application/json',req.body?.action==='check',typeof req.body?.key,req.body?.key?.length===36);
   if(!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']||'')||
      Number(req.headers['content-length'])>1024)return res.status(400).json({error:'media'});
   let data;

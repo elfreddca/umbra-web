@@ -45,7 +45,7 @@ test('send once within hours, confirm only after reservation and reconcile',asyn
  assert.equal((await check(3.5)).action,'skip');
  assert.equal((await check(3.5,'confirm')).action,'confirmed');
  assert.equal((await check(4)).action,'skip');
- x.status='CHECKOUT_COMPLETED';x.receipt_no='abc123';
+ x.status='CHECKOUT_COMPLETED';x.receipt_no='abc123';x.modified_at=new Date(now+5*h).toISOString();
  assert.equal((await check(6)).action,'skip');
  assert.equal(rows[0][5],'Pagado');assert.ok(rows[0][6]&&rows[0][7]);
 });
@@ -73,5 +73,22 @@ test('unsupported methods and foreign origins cannot enroll',async()=>{
  const r={status(s){this.code=s;return this;},end(){},setHeader(){}};
  await handler({method,headers:{origin:'https://invalid.example','content-type':'application/json'},body:input},r);
  assert.equal(r.code,method==='GET'?405:400);
+ }
+});
+test('no attribution if an earlier payment appears late or lacks a date',async()=>{
+ const {run,check,x,rows}=setup();
+ await run();await check(3);await check(3,'confirm');
+ x.status='CHECKOUT_COMPLETED';x.receipt_no='abc123';x.modified_at=new Date(now+2*h).toISOString();
+ await check(7);assert.equal(rows[0][5],'Pagado · revisar hora');
+});
+test('a paid cart before the reminder stays out of follow-up',async()=>{
+ const {run,check,x,rows}=setup();await run();
+ x.status='CHECKOUT_COMPLETED';x.receipt_no='abc123';
+ assert.equal((await check(3)).action,'skip');assert.equal(rows[0][5],'Pagado');assert.equal(rows[0][6],'');
+});
+test('no link is issued if Clip returns an unexpected price or URL',async()=>{
+ for(const change of [{amount:1},{currency:'USD'},{payment_request_url:'https://example.org/'+id}]){
+  const {run,x,rows}=setup();Object.assign(x,change);
+  await assert.rejects(run(),/checkout-shape/);assert.equal(rows.length,0);
  }
 });

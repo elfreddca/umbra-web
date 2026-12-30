@@ -341,6 +341,13 @@ html{scroll-padding-top:110px}
 .tarifa .km-elegir{background:transparent;color:var(--blanco);border-color:var(--humo);cursor:pointer}
 .km-espera{border-left:2px solid #E3C37A;padding-left:12px}
 .km-espera a{display:inline-block;padding:10px 0;font-size:.95rem}
+#planes .km-carrito{margin:18px 0;padding:12px 0;border-top:1px solid var(--linea);font-size:.88rem}
+.km-carrito label{cursor:pointer;display:flex;gap:10px;align-items:center;line-height:1.45}
+.km-carrito input[type=checkbox]{width:19px;height:19px;flex:none;margin:0;accent-color:var(--blanco)}
+.km-carrito div label{display:grid;margin:12px 0 8px}
+.km-carrito input[type=email]{padding:11px 12px;font:inherit;font-size:1rem;color:var(--blanco);background:var(--carbon);border:1px solid var(--humo);border-radius:4px;width:100%;min-width:0}
+.km-carrito p{font-size:.8rem;color:#c4c0bc}
+.km-carrito a{color:var(--blanco)}
 </style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3FWDD702DH"></script>
@@ -794,5 +801,6 @@ document.querySelectorAll('.pp-pay').forEach(a => a.addEventListener('click', ()
   consultarCupos();
 })();
 </script>
+<script src="/carrito.js"></script>
 </body>
 </html>
