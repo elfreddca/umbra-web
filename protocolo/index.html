@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es-MX" data-estilo="luz" data-tipo="inter" data-plan="charlie">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,18 +13,18 @@
 <meta property="og:type" content="product">
 <meta property="og:locale" content="es_MX">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0E0E0E">
+<meta name="theme-color" content="#070e12">
 <link rel="icon" type="image/png" href="../img/icono-48.png">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+<link rel="preload" as="font" href="/fonts/inter-tight.woff" type="font/woff" crossorigin>
+<link rel="preload" as="font" href="/fonts/inter-display.woff" type="font/woff" crossorigin>
+<link rel="preload" as="font" href="/fonts/unbounded.woff2" type="font/woff2" crossorigin>
 <style>
 /* Una sola página para los dos PDF: cada uno con su color (acero hombres, cobre mujeres) para distinguirlos de un vistazo */
 :root{
   --negro:#0E0E0E;--carbon:#141414;--blanco:#FDFDFD;--humo:#A8A39B;--linea:rgba(253,253,253,.15);
   --hombres:#B9C3CC;--mujeres:#DFAE91;
-  --titulo:"Unbounded","Arial Black",system-ui,sans-serif;--texto:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --titulo:"Unbounded","Arial Black",system-ui,sans-serif;--texto:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
   --margen:clamp(20px,5vw,72px);color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -116,6 +116,39 @@ h1 b,h2 b{font-weight:800}
 @media (min-width:760px){.bloques{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:960px){.productos{grid-template-columns:1fr 1fr;align-items:start}}
 </style>
+<link rel="stylesheet" href="/kurogane.css">
+<style>
+:root[data-tipo] main .portada{background:var(--negro);min-height:0;padding:116px var(--margen) 40px;display:block} :root[data-tipo] main .portada::before,:root[data-tipo] main .portada::after{display:none} :root[data-tipo] .portada h1{font:450 clamp(2rem,5vw,3.5rem)/1.08 var(--texto);letter-spacing:-.03em} :root[data-tipo] .portada h1 b{font:800 1em/1 var(--acento)} :root[data-tipo]{scroll-padding-top:62px}
+:root[data-tipo] body:has(.productos){
+ .producto{container-type:inline-size}
+ .muestra-pdf{display:grid;grid-template-columns:41% 1fr;align-items:center;gap:6%;max-width:510px;margin-inline:auto}
+ .abrir-libro{position:relative;display:block;border:none;padding:0;cursor:zoom-in;color:var(--blanco);background:var(--negro);box-shadow:0 8px 26px #01060944}
+ .abrir-libro:hover,.abrir-libro:focus-visible{outline:1px solid var(--humo);outline-offset:4px}
+ .libro{margin:0;display:block;width:100%;height:auto}
+ .abrir-libro svg{position:absolute;width:clamp(22px,6cqw,32px);right:4%;top:67%;color:#eef2f2;filter:drop-shadow(0 0 3px #05131d)}
+ .muestra-pdf h2{font:450 clamp(1.08rem,5.3cqw,1.55rem)/1.12 var(--texto);letter-spacing:-.025em;margin:0}
+ .muestra-pdf h2 b{display:block;font:800 clamp(1.8rem,9.3cqw,2.95rem)/1.04 var(--acento);letter-spacing:-.035em;color:var(--blanco)}
+ .tema-pdf{font:470 clamp(.98rem,4.6cqw,1.3rem)/1.16 var(--texto);color:var(--humo);margin-top:2.5cqw}
+ .datos{display:grid;grid-template-columns:1fr;gap:0;margin:clamp(12px,4cqw,22px) 0 0;list-style:none}
+ .datos li{display:flex;align-items:baseline;gap:clamp(6px,2.6cqw,12px);line-height:1.23;color:var(--humo);font-size:clamp(.82rem,3.9cqw,1.1rem);border:0;border-top:1px solid var(--linea);border-radius:0;padding:clamp(4px,1.7cqw,9px) 0}
+ .datos b{display:inline-block;min-width:1.3em;margin:0;color:var(--blanco);font:570 1.13em/1.18 var(--texto);font-variant-numeric:tabular-nums}
+ .datos li:last-child{padding-bottom:0}
+}
+html:has(#ver-libro[open]){overflow:hidden}
+#ver-libro{border:0;outline:0;background:none;margin:auto;padding:0;max-height:none;max-width:none;overflow:visible;color:white;cursor:zoom-out}
+#ver-libro::backdrop{background:rgba(2,6,8,.94)}
+#ver-libro img{display:block;width:auto;height:auto;max-width:calc(100vw - 26px);max-height:calc(100vh - 86px);max-height:calc(100dvh - 86px);margin:auto}
+#ver-libro button{display:grid;place-content:center;background:none;font:300 36px/1 var(--texto);border:0;width:44px;height:44px;cursor:pointer;padding:0;color:var(--blanco);margin-left:auto}
+#ver-libro button:focus-visible{outline:1px solid var(--blanco)}
+:root[data-tipo] .paginas .muestra-interior{background:none;border:0;padding:0;cursor:zoom-in;flex:none;scroll-snap-align:start;max-width:min(212px,62vw)}
+:root[data-tipo] .muestra-interior img{width:100%;height:auto;border:0;border-radius:0}
+:root[data-tipo] .muestra-interior:focus-visible{outline:2px solid var(--rubi);outline-offset:-2px}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.producto .nota-muestra{margin-top:20px;color:var(--humo);font-size:.95rem}
+.producto .nota-muestra strong{color:var(--blanco)}
+
+</style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3FWDD702DH"></script>
 <script>
@@ -126,10 +159,9 @@ h1 b,h2 b{font-weight:800}
 </script>
 </head>
 <body>
-
 <header class="nav">
-  <a class="marca" href="../" aria-label="KUROGANE METHOD, inicio"><img src="../img/logo.webp" alt="" width="34" height="34"><span>KUROGANE <b>METHOD</b></span></a>
-  <a class="btn btn-linea" href="../#planes">Coaching 1:1</a>
+  <a class="marca" href="/" aria-label="KUROGANE METHOD, inicio"><img src="/img/logo.webp" alt="" width="34" height="34"><span>KUROGANE <b>METHOD</b></span></a>
+  <a class="btn btn-linea" href="/#planes">Coaching 1:1</a>
 </header>
 
 <main>
@@ -145,10 +177,20 @@ h1 b,h2 b{font-weight:800}
 
 <div class="contenedor productos">
   <article class="producto hombres" id="hombres">
-    <div class="producto-cabeza"><span class="etiqueta">Hombres</span><span class="fila">Hipertrofia</span></div>
-    <img class="libro" src="../img/protocolo_libro-900.webp" alt="Protocolo Hombres en PDF: la portada y dos páginas de adentro" width="900" height="557" fetchpriority="high">
+    <div class="muestra-pdf">
+  <button class="abrir-libro" type="button" aria-haspopup="dialog" aria-controls="ver-libro" aria-label="Ampliar portada de Hombres">
+    <img class="libro" src="/img/hipertrofia-portada.webp" alt="Kurogane Method de Freddy Carreño. Hipertrofia para Hombres, 12 semanas." width="840" height="1600" fetchpriority="high">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M7 13V7h6m6 0h6v6m0 6v6h-6m-6 0H7v-6"/>
+    </svg>
+  </button>
+  <div>
     <h2>Protocolo <b>Hombres</b></h2>
+    <p class="tema-pdf">Hipertrofia</p>
     <ul class="datos"><li><b>6</b> días por semana</li><li><b>31</b> ejercicios</li><li><b>44</b> páginas</li></ul>
+  </div>
+</div>
+
     <p class="para">Para hombres sanos que ya entrenan con pesas y quieren un plan claro para ganar músculo. En 12 semanas, lo habitual en los estudios es ganar de 1 a 2.5 kg de masa magra.</p>
     <div class="compra">
       <span class="monto" data-enero="$498 <small>MXN</small>"><s>$498</s> $399 <small>MXN</small></span>
@@ -171,18 +213,25 @@ h1 b,h2 b{font-weight:800}
           <li>Cuánto comer, qué hacer el fin de semana y los suplementos que sí tienen respaldo.</li>
           <li>Las 60 referencias de donde sale cada recomendación.</li>
       </ul>
-      <div class="paginas" aria-label="Páginas de adentro">
-          <img src="../img/protocolo_pag06.webp" alt="Página: 12 semanas en 3 bloques" width="600" height="1142" loading="lazy">
-          <img src="../img/protocolo_pag18.webp" alt="Página: Piernas A con series, repeticiones y RIR por bloque" width="600" height="1142" loading="lazy">
-          <img src="../img/protocolo_pag27.webp" alt="Página: cómo hacer cada ejercicio, con ilustraciones" width="600" height="1142" loading="lazy">
-      </div>
+      <p class="nota-muestra"><strong>Así se verá el nuevo diseño.</strong> El PDF que recibes hoy conserva el formato original.</p>
+      <div class="paginas" aria-label="Muestras del nuevo diseño"><button type="button" class="muestra-interior" aria-label="Ampliar Curl martillo, inicio y final" aria-haspopup="dialog" aria-controls="ver-libro"><img src="/img/hipertrofia-curl.webp" alt="Curl martillo, inicio y final" width="798" height="1520" loading="lazy"></button><button type="button" class="muestra-interior" aria-label="Ampliar Piernas A, series y repeticiones" aria-haspopup="dialog" aria-controls="ver-libro"><img src="/img/hipertrofia-sesion.webp" alt="Piernas A, series y repeticiones" width="798" height="1520" loading="lazy"></button><button type="button" class="muestra-interior" aria-label="Ampliar Distribución semanal" aria-haspopup="dialog" aria-controls="ver-libro"><img src="/img/hipertrofia-semana.webp" alt="Distribución semanal" width="798" height="1520" loading="lazy"></button></div>
     </details>
   </article>
   <article class="producto mujeres" id="mujeres">
-    <div class="producto-cabeza"><span class="etiqueta">Mujeres</span><span class="fila">Glúteo y pierna</span></div>
-    <img class="libro" src="../img/protocolo_mujeres_libro-900.webp" alt="Protocolo Mujeres en PDF: la portada y dos páginas de adentro" width="900" height="557" loading="lazy">
+    <div class="muestra-pdf">
+  <button class="abrir-libro" type="button" aria-haspopup="dialog" aria-controls="ver-libro" aria-label="Ampliar portada de Mujeres">
+    <img class="libro" src="/img/gluteo-pierna-portada.webp" alt="Kurogane Method de Freddy Carreño. Glúteo y pierna para Mujeres, 12 semanas." width="840" height="1600" loading="lazy">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M7 13V7h6m6 0h6v6m0 6v6h-6m-6 0H7v-6"/>
+    </svg>
+  </button>
+  <div>
     <h2>Protocolo <b>Mujeres</b></h2>
+    <p class="tema-pdf">Glúteo y pierna</p>
     <ul class="datos"><li><b>5</b> días por semana</li><li><b>19</b> ejercicios</li><li><b>36</b> páginas</li></ul>
+  </div>
+</div>
+
     <p class="para">Para mujeres sanas que ya entrenan con pesas y quieren darle prioridad al glúteo y a la pierna. En 12 semanas, una estimación realista es de 0.5 a 1.5 kg de masa magra.</p>
     <div class="compra">
       <span class="monto" data-enero="$498 <small>MXN</small>"><s>$498</s> $399 <small>MXN</small></span>
@@ -205,11 +254,8 @@ h1 b,h2 b{font-weight:800}
           <li>Cómo subir de peso, cómo medir tu RIR y la semana ligera.</li>
           <li>Mitos, cuánto comer, sueño, suplementos y las 51 referencias científicas.</li>
       </ul>
-      <div class="paginas" aria-label="Páginas de adentro">
-          <img src="../img/protocolo_mujeres_pag06.webp" alt="Página: 12 semanas en 3 bloques" width="600" height="1142" loading="lazy">
-          <img src="../img/protocolo_mujeres_pag17.webp" alt="Página: Pierna A con series, repeticiones y RIR por bloque" width="600" height="1142" loading="lazy">
-          <img src="../img/protocolo_mujeres_pag24.webp" alt="Página: cómo hacer cada ejercicio, con ilustraciones" width="600" height="1142" loading="lazy">
-      </div>
+      <p class="nota-muestra"><strong>Así se verá el nuevo diseño.</strong> El PDF que recibes hoy conserva el formato original.</p>
+      <div class="paginas" aria-label="Muestras del nuevo diseño"><button type="button" class="muestra-interior" aria-label="Ampliar Sentadilla profunda, inicio y final" aria-haspopup="dialog" aria-controls="ver-libro"><img src="/img/gluteo-pierna-sentadilla.webp" alt="Sentadilla profunda, inicio y final" width="798" height="1520" loading="lazy"></button><button type="button" class="muestra-interior" aria-label="Ampliar Pierna A, series y repeticiones" aria-haspopup="dialog" aria-controls="ver-libro"><img src="/img/gluteo-pierna-sesion.webp" alt="Pierna A, series y repeticiones" width="798" height="1520" loading="lazy"></button><button type="button" class="muestra-interior" aria-label="Ampliar Distribución semanal" aria-haspopup="dialog" aria-controls="ver-libro"><img src="/img/gluteo-pierna-semana.webp" alt="Distribución semanal" width="798" height="1520" loading="lazy"></button></div>
     </details>
   </article>
 </div>
@@ -236,7 +282,7 @@ h1 b,h2 b{font-weight:800}
       <details><summary>¿Necesito experiencia?</summary><p>Sí: es para personas sanas que ya entrenan con pesas y conocen los ejercicios básicos.</p></details>
       <details><summary>¿Cómo puedo pagar?</summary><p>Es un pago único. Puedes pagar con tarjeta de débito o crédito sin tener cuenta de Mercado Pago. Si prefieres transferir por SPEI directo a BBVA, escríbeme por Instagram a <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer">@el.freddca</a> y dime qué protocolo quieres. Te paso los datos por privado.</p></details>
     </div>
-    <p class="coaching">¿Quieres tu rutina, tu comida y la revisión de tu proceso hechas para ti? <a href="../#planes">Conoce el coaching 1:1</a></p>
+    <p class="coaching">¿Quieres tu rutina, tu comida y la revisión de tu proceso hechas para ti? <a href="/#planes">Conoce el coaching 1:1</a></p>
   </div>
 </section>
 </main>
@@ -244,12 +290,44 @@ h1 b,h2 b{font-weight:800}
 <footer class="pie">© 2026 KUROGANE METHOD by Freddy Carreño · <a href="https://www.instagram.com/el.freddca/" target="_blank" rel="noopener">Instagram</a></footer>
 
 <script>
-// Desde el 1 de enero (hora del centro de México) el precio queda en $498, igual que en Payhip
-if (Date.now() >= Date.parse('2027-01-01T00:00:00-06:00')) document.querySelectorAll('[data-enero]').forEach(e => { if (e.dataset.enero) e.innerHTML = e.dataset.enero; else e.remove(); });
+(() => {
+  const fin = Date.parse('2027-01-01T00:00:00-06:00');
+  let timer;
+  function actualizar() {
+    clearTimeout(timer);
+    const falta = fin - Date.now();
+    if (falta>0) {
+      timer=setTimeout(actualizar, Math.min(falta,2147483647));
+      return;
+    }
+    document.querySelectorAll('[data-enero]').forEach(e=>{
+      if(e.dataset.enero)e.innerHTML=e.dataset.enero;
+      else e.remove();
+    });
+  }
+  actualizar();
+  window.addEventListener('pageshow',actualizar);
+  document.addEventListener('visibilitychange',actualizar);
+})();
 // Analytics: inicio de pago de cada protocolo
 document.querySelectorAll('.pago-link').forEach(a => a.addEventListener('click', () => {
-  if (typeof gtag === 'function') gtag('event', 'begin_checkout', { currency: 'MXN', value: 399, items: [{ item_name: a.dataset.item }] });
+  if (typeof gtag === 'function') gtag('event', 'begin_checkout', { currency: 'MXN', value: Date.now() >= Date.parse('2027-01-01T00:00:00-06:00') ? 498 : 399, items: [{ item_name: a.dataset.item }] });
 }));
 </script>
-</body>
+<dialog id="ver-libro" aria-label="Portada completa"><button type="button" aria-label="Cerrar imagen" >×</button></dialog><script>(()=>{
+ const modal=document.getElementById('ver-libro'), imagen=new Image();
+ for(const control of document.querySelectorAll('.abrir-libro,.muestra-interior')){
+  control.addEventListener('click',()=>{
+   const miniatura=control.querySelector('img');
+   imagen.src=miniatura.src;
+   imagen.alt=miniatura.alt;
+   modal.setAttribute('aria-label',miniatura.alt);
+   modal.append(imagen);
+   modal.showModal()
+  });
+ }
+ modal.addEventListener('click',()=>modal.close());
+ window.addEventListener('hashchange',()=>modal.close())
+})();
+</script></body>
 </html>

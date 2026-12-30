@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es-MX" data-estilo="luz" data-tipo="inter" data-plan="charlie">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,12 +13,12 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0E0E0E">
+<meta name="theme-color" content="#070e12">
 <link rel="icon" type="image/png" href="img/icono-48.png">
 <link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+<link rel="preload" as="font" href="/fonts/inter-tight.woff" type="font/woff" crossorigin>
+<link rel="preload" as="font" href="/fonts/inter-display.woff" type="font/woff" crossorigin>
+<link rel="preload" as="font" href="/fonts/unbounded.woff2" type="font/woff2" crossorigin>
 <style>
 :root{
   /* Idea: portada de revista. La cabecera KUROGANE METHOD va detrás de él, una sola luz y un solo acento: el rojo de la marca. */
@@ -29,7 +29,7 @@
   --linea:rgba(253,253,253,.15);
   --rojo:#FE0300;
   --titulo:"Unbounded","Arial Black",system-ui,sans-serif;
-  --texto:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --texto:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
   --margen:clamp(20px,5vw,72px);
   /* tamaño de la cabecera: la tinta de KUROGANE mide 7.285 em en Unbounded 900, así llega justo de margen a margen */
   --cab:min(calc((100vw - 2 * var(--margen)) / 7.285),256px);
@@ -349,6 +349,155 @@ html{scroll-padding-top:110px}
 .km-carrito p{font-size:.8rem;color:#c4c0bc}
 .km-carrito a{color:var(--blanco)}
 </style>
+<link rel="stylesheet" href="/kurogane.css">
+<style>
+:root[data-tipo][data-plan=charlie]{
+ --alto-plan:clamp(2.24rem,11.8vw,5.25rem);
+ scroll-padding-top:66px;
+ body:has(#app){
+  .franja,.control-cinta{position:absolute}
+  .nav{position:sticky;top:0;margin-bottom:-64px}
+  .nav .abrir-menu,.nav li:last-child{display:none}
+  #inicio .bajada{max-width:38ch;text-wrap:balance}
+  #inicio .acciones .btn span{font:400 1.2em/1 var(--texto);margin-left:24px}
+  .seccion{scroll-margin-top:calc(28px - clamp(48px,6vw,100px))}
+  .seccion:focus,#inicio:focus,main:focus{outline:none}
+  .seccion:has(.cierre){padding-top:clamp(48px,6vw,100px)}
+  @media(min-width:900px){
+   #inicio{padding-bottom:clamp(45px,5.5vw,80px)}
+   #inicio .portada-texto{margin-block:auto}
+   .nav ul{gap:clamp(12px,1.9vw,30px)}
+  }
+  @media(max-width:899px){
+   .nav>.btn,.nav nav{display:none}
+   .nav .abrir-menu{display:flex;align-items:center;gap:10px;font-size:1rem;min-height:44px;color:var(--blanco)}
+   .abrir-menu i{width:19px;height:7px;border-block:1px solid currentColor}
+   .nav.abierto .abrir-menu i{height:1px;border-bottom:0}
+   .nav.abierto nav{display:block;position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - 96px);overflow:auto;padding:8px var(--margen) 24px;background:var(--negro);box-shadow:0 24px 55px #0009}
+   .nav.abierto ul,.nav.abierto li:last-child{display:block}
+   .nav.abierto li a{display:block;padding:16px 0;border-top:var(--regla);font-size:1.06rem}
+   #inicio .bajada{max-width:34ch}
+  }
+  @media(max-width:630px){
+   .seccion{scroll-margin-top:-13px}
+   .seccion:has(.cierre){padding-top:43px}
+  }
+  #detalle-app{min-height:4.15em;text-wrap:pretty}
+  .muestra header{padding-bottom:20px}
+  @media(max-width:899px){.muestra header{padding-bottom:0}.lienzo{margin-top:24px}}
+  /* La duración se cambia una sola vez para las dos columnas. */
+  #planes .contenedor{max-width:840px}
+  #caminos{margin:0;text-align:center}
+  #caminos .entrada{margin:14px auto 0;text-wrap:balance}
+  .duraciones{border-bottom:var(--regla);margin:22px auto 0;justify-content:space-evenly;width:100%;gap:0;max-width:625px}
+  .duraciones button{padding:0 4px;font-size:clamp(.91rem,3.95vw,1.14rem)}
+  .duraciones button:hover{color:var(--blanco)}
+  .nombres,.ofertas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(15px,4.5vw,60px);position:relative}
+  .nombres{margin:clamp(26px,3.2vw,42px) auto 8px;align-items:center}
+  .nombres span{justify-self:center}
+  .nombres .union::after{transform:translate(-50%,calc(-50% - .055em))}
+  .nombres .union{position:absolute;top:0;bottom:0;width:14px;left:calc(50% + .575 * var(--alto-plan) - 7px);height:100%}
+  .ofertas{color:var(--gris);font-size:clamp(.91rem,3.95vw,1.18rem);line-height:1.55}
+  .ofertas section{display:grid}
+  .total{font:800 clamp(1.8rem,8.1vw,3rem)/1.1 'Inter Display';color:var(--blanco);letter-spacing:-.04em;margin-bottom:12px}
+  .total small{font:500 clamp(.67rem,1.32vw,.83rem)/1 var(--texto);letter-spacing:0;color:var(--gris);margin-left:-2px}
+  .ofertas a,.minimo button{display:flex;justify-content:center;align-items:center;min-height:46px;text-decoration:none;margin:20px auto 0;width:min(92%,235px);border-radius:2px;font-weight:540;color:var(--negro);background:var(--blanco);font-size:1rem}
+  .ofertas a:hover{background:#d1dde2}
+  .minimo{display:grid;grid-template-rows:1fr auto}
+  .minimo p{align-self:center}
+  .minimo button{color:var(--blanco);background:none;border:var(--regla)}
+  .notas,.detalle-anual,#preventa-enero{margin:21px auto 0;display:block;text-wrap:balance;color:var(--gris);font:430 clamp(.94rem,1.3vw,1.08rem)/1.45 var(--texto)}
+  .detalle-anual{color:var(--blanco)}
+  .detalle-anual:not([hidden])+.notas{margin-top:10px}
+  #preventa-enero{margin-top:10px;border:0;padding:0}
+  /* Resumen y condiciones antes de la acción, sin volver a listar los paquetes. */
+  #contratar{margin:0}
+  #contratar .volver{margin:0 0 20px;text-decoration:none;color:var(--gris)}
+  #contratar .volver:hover{color:white}
+  #contratar .plan-c{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding-top:24px;border-top:var(--regla)}
+  .plan-c :is(.resumen,.compra){grid-area:auto!important;min-width:0}
+  .plan-c .sello{vertical-align:middle}
+  #contratar .plan-nombre{display:inline-block;vertical-align:middle;border-left:var(--regla);margin:0 0 0 12px;padding:3px 0 3px 16px}
+  #contratar .resumen p:not(.plan-nombre),#contratar .compra p{margin:14px 0 0;color:var(--gris);font:420 1rem/1.47 var(--texto);text-wrap:pretty;border:0}
+  #contratar .resumen .anual{margin-top:6px!important}
+  #contratar .resumen strong,#contratar .compra strong{font-weight:530;color:var(--blanco)}
+  #contratar .resumen a,#contratar .compra a:not(.btn){text-decoration:underline;text-underline-offset:3px;color:var(--blanco)}
+  #contratar .km-inicio{margin:0}
+  #contratar .km-inicio select{height:48px;margin:8px 0 0}
+  #contratar .tarifa{padding-bottom:0;border-bottom:0}
+  #contratar .tarifa .btn{min-height:48px;font-size:1rem}
+  #contratar .tarifa .btn:hover{background:#cbdce3}
+  #contratar .tarifa .km-recibo{margin:0;grid-row:3}
+  #contratar .monto{font:800 clamp(1.65rem,2.7vw,2.1rem)/1.1 'Inter Display';letter-spacing:-.03em}
+  #contratar .tarifa h4{font:500 1rem/1.2 var(--texto)}
+  #contratar .tarifa .fila{font-size:.97rem}
+  #contratar .t-precio{align-self:center}
+  @media(max-width:799px){
+   #contratar .plan-c{display:block;padding-top:20px}
+   #contratar .compra{margin-top:24px}
+   #contratar .volver{margin-bottom:10px}
+  }
+  #coach details,#contratar details{margin-top:9px;color:var(--gris)}
+  :is(#coach,#contratar) summary{cursor:pointer;display:flex;align-items:center;gap:12px;font-size:1rem;min-height:44px;color:var(--blanco);list-style:none}
+  :is(#coach,#contratar) summary::-webkit-details-marker{display:none}
+  :is(#coach,#contratar) summary::after{content:"+";color:var(--gris);font:360 1.3rem/1 var(--texto)}
+  :is(#coach,#contratar) details[open] summary::after{content:"−"}
+  #coach .certs-cortas,#contratar details p{margin-top:0!important}
+  #coach .bio{max-width:36ch;text-wrap:balance}
+  #coach .cambio{margin-top:16px}
+  .galeria figcaption{min-height:0}
+  #protocolos .contenedor,#faq .contenedor{max-width:1020px}
+  #protocolos .entrada{max-width:none;text-wrap:pretty}
+  #protocolos .entrada strong{font-weight:530;color:var(--blanco);white-space:nowrap}
+  .protos{grid-template-columns:1fr 1fr;gap:clamp(12px,4.5vw,60px);margin-top:26px}
+  .protos a{padding:0;border:0}
+  .protos img{margin:0 auto 14px}
+  .protos h3{font-size:clamp(1.2rem,2.05vw,1.7rem)}
+  .protos h3 span{font-size:.8em;color:var(--gris)}
+  .protos a:hover h3 span{color:var(--rubi)}
+  .protos .fila{font-size:clamp(.86rem,3.72vw,1.08rem);text-wrap:balance}
+  .faq summary{padding-block:18px}
+  .faq details p{font-size:1rem;line-height:1.55}
+  .faq strong{color:var(--blanco);font-weight:540}
+  .cierre{display:flex;align-items:center;flex-wrap:wrap;gap:8px 28px;margin-top:38px}
+  .pie{padding-block:30px}
+  @media(max-width:630px){
+   .cierre{flex-direction:column;align-items:stretch;text-align:center;gap:8px}
+   .cierre .enlace{justify-content:center}
+   .pie{gap:14px}
+   .faq{margin-top:22px}
+  }
+ }
+}
+:root[data-tipo][data-plan=charlie] body:has(#app) #protocolos {
+ .contenedor{max-width:760px}
+ .protos{gap:clamp(12px,4.4vw,36px)}
+ .proto img{display:block;aspect-ratio:420 / 522;height:auto;width:100%;margin:0 0 14px}
+ .proto:focus-visible{outline:2px solid var(--blanco);outline-offset:4px}
+}
+
+/* Mantener las letras del diseño sin distribuir la fuente de los rótulos. */
+:root[data-tipo][data-plan=charlie] #planes :is(.nombres span,.sello){
+  display:inline-block;height:1.07em;background:transparent center/contain no-repeat;
+  overflow:hidden;white-space:nowrap;text-indent:-9999px;vertical-align:middle;
+}
+:root[data-tipo][data-plan=charlie] #planes :is(.nombres span:first-child,#estudiantes .sello){
+  width:3.307715em;background-image:url(/img/plan-estudiantes.svg)
+}
+:root[data-tipo][data-plan=charlie] #planes :is(.nombres span:last-child,#pro .sello){
+  width:1.024707em;background-image:url(/img/plan-pro.svg)
+}
+@media(forced-colors:active),print{
+  #planes :is(.nombres span,.sello){
+    text-indent:0!important;background:none!important;width:auto!important;
+    font:600 1rem/1.07 var(--texto)!important;letter-spacing:normal!important
+  }
+}
+#contratar .compra:has(.tarifas[hidden]) .km-carrito{display:none}
+#contratar .compra .km-carrito p{font-size:.86rem}
+#contratar .tarifa .km-recibo[role=status]{grid-row:auto}
+
+</style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3FWDD702DH"></script>
 <script>
@@ -357,330 +506,305 @@ html{scroll-padding-top:110px}
   gtag('js', new Date());
   gtag('config', 'G-3FWDD702DH');
 </script>
+<noscript>
+<style>
+ #planes #caminos, #contratar .volver, .nav .abrir-menu{display:none!important}
+ #planes #contratar[hidden],#planes #contratar .plan-c[hidden]{display:block!important}
+ #planes #contratar .plan-c{margin-top:24px}
+ #contratar .t-nombre h4{display:none}
+ #contratar .tarifa:before{content:attr(data-plazo)}
+</style>
+</noscript>
 </head>
 <body>
 <a class="salto" href="#contenido">Ir al contenido</a>
 
-<a class="franja" href="protocolo/" aria-label="Protocolos en PDF para hombres y mujeres, $399 MXN. Ver"><span class="franja-cinta" aria-hidden="true"><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i></span></a>
+<a class="franja" href="/protocolo/" aria-label="Protocolos en PDF para hombres y mujeres, $399 MXN. Ver"><span class="franja-cinta" aria-hidden="true"><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i><span>Protocolos en PDF</span><i></i><span>Hombres y Mujeres</span><i></i><span><b>$399 MXN</b></span><i></i><span>Ver →</span><i></i></span></a>
+<button type="button" class="control-cinta" aria-label="Pausar anuncio" aria-pressed="false"></button>
 <header class="nav" id="navbar">
-  <a class="marca" href="#inicio" aria-label="KUROGANE METHOD, inicio"><img src="img/logo.webp" alt="" width="34" height="34"><span>KUROGANE <b>METHOD</b></span></a>
-  <nav aria-label="Secciones">
+  <a class="marca" href="#inicio" aria-label="Freddy Carreño, Kurogane Method, inicio"><img src="/img/logo.webp" alt="" width="34" height="34"><span>KUROGANE <b>METHOD</b></span><span class="autor">Freddy Carreño</span></a>
+    <button class="abrir-menu" aria-expanded="false" aria-controls="secciones">Menú <i></i></button>
+  <nav aria-label="Secciones" id="secciones">
     <ul>
-      <li><a href="#resultados">Resultados</a></li>
-      <li><a href="#coach">El coach</a></li>
+      <li><a href="#app">La app</a></li>
       <li><a href="#planes">Planes</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#coach">Sobre mí</a></li>
       <li><a href="#protocolos">Protocolos</a></li>
       <li><a href="#faq">Preguntas</a></li>
+      <li><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3jCahuGgfph31205Tt-wlHNhJ_hXhgsWSqUfywuQsQ-OV245SOcjatlbE25cGzwJ3UJIjXC3_P" target="_blank" rel="noopener noreferrer">Agendar videollamada</a></li>
     </ul>
   </nav>
-  <a class="btn btn-claro btn-chico" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3jCahuGgfph31205Tt-wlHNhJ_hXhgsWSqUfywuQsQ-OV245SOcjatlbE25cGzwJ3UJIjXC3_P" target="_blank" rel="noopener">Agendar</a>
+  <a class="btn btn-claro btn-chico" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3jCahuGgfph31205Tt-wlHNhJ_hXhgsWSqUfywuQsQ-OV245SOcjatlbE25cGzwJ3UJIjXC3_P" target="_blank" rel="noopener noreferrer">Agendar</a>
 </header>
 
 <main id="contenido">
 
 <section class="portada" id="inicio">
   <div class="escena">
-    <img class="escena-fondo" src="img/portada-800.webp" srcset="img/portada-800.webp 800w, img/portada-1250.webp 1250w" sizes="(min-width:900px) 52vw, 100vw" width="1250" height="1532" alt="Freddy Carreño haciendo curl con mancuerna en el gimnasio, iluminado de lado" fetchpriority="high">
-    <img class="escena-silueta" src="img/portada-silueta-800.webp" srcset="img/portada-silueta-800.webp 800w, img/portada-silueta-1250.webp 1250w" sizes="(min-width:900px) 52vw, 100vw" width="1250" height="1532" alt="" aria-hidden="true">
+    <img class="escena-fondo" src="/img/portada-800.webp" srcset="/img/portada-800.webp 800w, /img/portada-1250.webp 1250w" sizes="(min-width:900px) 52vw, 100vw" width="1250" height="1532" alt="Freddy Carreño haciendo curl con mancuerna en el gimnasio, iluminado de lado" fetchpriority="high">
+    <img class="escena-silueta" src="/img/portada-silueta-800.webp" srcset="/img/portada-silueta-800.webp 800w, /img/portada-silueta-1250.webp 1250w" sizes="(min-width:900px) 52vw, 100vw" width="1250" height="1532" alt="" aria-hidden="true">
   </div>
   <p class="cabecera" aria-hidden="true">KUROGANE <span>METHOD</span></p>
-  <div class="portada-texto">
-    <p class="fila"><span class="solo-ancho"><b>Kurogane Method by Freddca</b> · </span><span class="junto">Coaching fitness online ·</span> <span class="junto">Estudiantes y Pro</span></p>
-    <h1>No nací con genética. <b>Me construí<span class="punto">.</span></b></h1>
-    <p class="bajada">Te ayudo a construir <strong>el físico que realmente quieres</strong> sin perder más el tiempo. Sudar no es progresar.</p>
+    <div class="portada-texto">
+    <p class="fila">Asesoría online</p>
+    <h1><span class="primera">No nací con genética.</span> <b>Me construí<span class="punto">.</span></b></h1>
+    <p class="bajada">Te armo el <strong>entreno y la comida</strong> según tu objetivo y tus horarios.</p>
     <div class="acciones">
-      <a class="btn btn-claro" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3jCahuGgfph31205Tt-wlHNhJ_hXhgsWSqUfywuQsQ-OV245SOcjatlbE25cGzwJ3UJIjXC3_P" target="_blank" rel="noopener">Agenda tu videollamada</a>
-      <a class="enlace" href="#planes">Ver planes</a>
-    </div>
-  </div>
-  <ul class="titulares">
-    <li>3 certificaciones</li>
-    <li>Kurogane Method App incluida</li>
-    <li>Resultados comprobados</li>
-  </ul>
-</section>
-
-<section class="seccion" id="caminos">
-  <div class="contenedor">
-    <p class="fila"><b>01</b> — Empieza aquí</p>
-    <h2>¿Qué estás <b>buscando</b>?</h2>
-    <ul class="caminos">
-      <li><a href="#estudiantes">
-        <span class="fila">Coaching · Estudiantes</span>
-        <h3>Estudias y quieres tu plan hecho para ti</h3>
-        <span class="desde">desde <b>$458</b> al mes</span><span class="ir" aria-hidden="true">→</span>
-      </a></li>
-      <li><a href="#pro">
-        <span class="fila">Coaching · Pro</span>
-        <h3>Quieres que revise tu proceso cada semana</h3>
-        <span class="desde">desde <b>$750</b> al mes</span><span class="ir" aria-hidden="true">→</span>
-      </a></li>
-      <li><a href="#protocolos">
-        <span class="fila">PDF · Por tu cuenta</span>
-        <h3>Prefieres entrenar con un programa de 12 semanas</h3>
-        <span class="desde">pago único de <b>$399</b></span><span class="ir" aria-hidden="true">→</span>
-      </a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="seccion" id="resultados">
-  <div class="contenedor">
-    <p class="fila"><b>02</b> — Resultados reales</p>
-    <h2>Sus <b>transformaciones</b></h2>
-    <div class="tira" role="region" aria-label="Fotos de resultados, desliza para ver más" tabindex="0">      <figure>
-        <img src="img/testi_volumen.jpg" width="1171" height="1033" loading="lazy" alt="Antes y después de un asesorado: ganancia muscular">
-        <figcaption class="fila">Ganancia muscular</figcaption>
-      </figure>
-      <figure>
-        <img src="img/testi_cambio.jpg" width="1155" height="683" loading="lazy" alt="Antes y después de un asesorado: más músculo y menos grasa">
-        <figcaption class="fila">Más músculo, menos grasa</figcaption>
-      </figure>
-      <figure>
-        <img src="img/prep_competition.jpg" width="874" height="1280" loading="lazy" alt="Antes y después de una preparación: 72 kg en enero y 66.8 kg en mayo">
-        <figcaption class="fila">Prep vibes</figcaption>
-      </figure>
-      <figure>
-        <img src="img/testi_side.jpg" width="1206" height="841" loading="lazy" alt="Antes y después de un asesorado: definición">
-        <figcaption class="fila">Definición</figcaption>
-      </figure>
-      <figure>
-        <img src="img/testi_doublebicep.jpg" width="1087" height="846" loading="lazy" alt="Antes y después de un asesorado: crecimiento muscular">
-        <figcaption class="fila">Crecimiento muscular</figcaption>
-      </figure>
-      <figure>
-        <img src="img/testi_vshape.jpg" width="800" height="700" loading="lazy" alt="Antes y después de un asesorado: recomposición">
-        <figcaption class="fila">Recomposición</figcaption>
-      </figure>
-      <figure>
-        <img src="img/testi_woman.jpg" width="1097" height="701" loading="lazy" alt="Antes y después de una asesorada: transformación femenina">
-        <figcaption class="fila">Transformación femenina</figcaption>
-      </figure>
+      <a class="btn btn-claro" href="#planes">Ver planes y precios <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
 
-<section class="seccion" id="coach">
-  <div class="contenedor coach">
-    <figure class="cambio">
-      <img src="img/freddy_antes_despues.jpg" width="1172" height="1090" loading="lazy" alt="Freddy Carreño antes y después, en la misma pose de pecho de lado">
-      <figcaption class="fila">Mi antes y después</figcaption>
-    </figure>
-    <div>
-      <p class="fila"><b>03</b> — El coach</p>
-      <h2>Freddy <b>Carreño</b></h2>
-      <p class="bio">Soy culturista y coach. No vendo planes genéricos: reviso tu caso y armo tu entreno y tu comida para ti, con lo que dice la ciencia.</p>
-      <ul class="certs-cortas">
-        <li>Nutrición Fitness y Deportiva · IIAF</li>
-        <li>Programación para la Hipertrofia · APEKS</li>
-        <li>Intensificación de Glúteo</li>
-      </ul>
-    </div>
+<section class="seccion" id="app" aria-labelledby="titulo-app">
+ <div class="contenedor muestra">
+  <header>
+   <h2 id="titulo-app">Tu plan <b>en la app<span class="punto">.</span></b></h2>
+  </header>
+  <div class="lienzo">
+   <img class="retrato" src="/img/coach.webp" alt="Freddy sentado en el banco del gimnasio" loading="lazy">
+   <button class="acercar" aria-label="Ampliar la captura de entrenamiento" aria-haspopup="dialog">
+    <span class="ventana">
+     <img class="activa" alt="Rutina Upper A de seis ejercicios y distribución de los días de entrenamiento" src="/img/app-entrenamiento.webp" width="600" height="1300">
+     <img alt="Objetivos del día de entrenamiento y registro de alimentos en Nutrición" src="/img/app-nutricion.webp" width="600" height="1300">
+     <img alt="Check-in semanal con peso, medidas y fotos, y registro diario de peso" src="/img/app-seguimiento.webp" width="600" height="1300">
+    </span>
+    <span class="ampliar">Ampliar <span aria-hidden="true">↗</span></span>
+   </button>
   </div>
+  <div class="uso">
+   <div role="group" aria-label="Pantallas de la app" class="funciones">
+    <button aria-pressed="true" aria-controls="detalle-app">Entrenamiento</button>
+    <button aria-pressed="false" aria-controls="detalle-app">Nutrición</button>
+    <button aria-pressed="false" aria-controls="detalle-app">Seguimiento</button>
+   </div>
+   <div id="detalle-app" aria-live="polite">
+    <p>Aquí ves qué te toca entrenar hoy.</p>
+    <p>Te dejo las porciones para días de entreno y descanso.</p>
+    <p>Reviso tu peso, medidas y fotos para ajustar el plan.</p>
+   </div>
+  </div>
+ </div>
+ <dialog class="pantalla" aria-label="Captura completa de Kurogane Method App">
+  <button>Cerrar <span aria-hidden="true">×</span></button><img src="/img/app-entrenamiento.webp" alt="">
+ </dialog>
 </section>
 
-<section class="seccion" id="planes">
-  <div class="contenedor">
-    <p class="fila"><b>04</b> — Coaching 1:1</p>
-    <h2>Estudiantes <b>o Pro</b></h2>
-    <p class="entrada">En los dos tu plan lo hago yo y es solo para ti, en Kurogane Method App. Lo que cambia es qué tan seguido reviso tu proceso.</p>
-
-    <div id="preventa-enero" data-preventa hidden>
-      <p class="fila">Preventa · Enero 2027</p>
-      <h3>Aparta hoy y elige cuándo empezar.</h3>
-      <p>Paga hoy el paquete completo y elige cualquier día del 1 al 31 de enero de 2027. Tu plan cuenta desde ese día. Después de pagar, confirma tu fecha por DM. La preventa cierra el 31 de diciembre de 2026, hora de Monterrey.</p>
+<section class="seccion" id="planes" aria-label="Planes y precios">
+ <div class="contenedor">
+  <div id="caminos">
+   <h2>Planes y <b>precios<span class="punto">.</span></b></h2>
+   <p class="entrada">Rutina, alimentación y ajustes en la app.</p>
+   <div class="duraciones" role="group" aria-label="Duración del plan">
+    <button data-meses="1" aria-pressed="false">1 mes</button>
+    <button data-meses="3" aria-pressed="true">3 meses</button>
+    <button data-meses="6" aria-pressed="false">6 meses</button>
+    <button data-meses="12" aria-pressed="false">12 meses</button>
+   </div>
+   <div class="nombres" aria-hidden="true"><span>Estudiantes</span><i class="union">·</i><span>Pro</span></div>
+   <div class="ofertas">
+    <section aria-label="Estudiantes">
+     <div class="disponible">
+      <p class="total"><span></span> <small>MXN</small></p>
+      <p>Revisión mensual<br>Dudas en grupo</p>
+      <a href="#estudiantes" aria-controls="contratar">Elegir</a>
+     </div>
+     <div class="minimo" hidden>
+      <p>Disponible desde<br>3 meses</p>
+      <button>Ver 3 meses</button>
+     </div>
+    </section>
+    <section aria-label="Pro">
+     <p class="total"><span></span> <small>MXN</small></p>
+     <p>Revisión semanal<br>Telegram 1 a 1</p>
+     <a href="#pro" aria-controls="contratar">Elegir</a>
+    </section>
+   </div>
+   <div class="lectura" aria-live="polite" aria-atomic="true"></div>
+   <p class="detalle-anual" hidden>Ambos incluyen una videollamada 1 a 1 al mes.</p>
+   <p class="notas">Para Estudiantes necesitas credencial o constancia vigente.</p>
+   <p id="preventa-enero" data-preventa hidden>Elige tu inicio en enero al seleccionar un plan.</p>
+  </div>
+  <div id="contratar" tabindex="-1" hidden>
+   <a href="#planes" class="enlace volver">← Comparar planes</a>
+   <article class="plan-c" id="estudiantes" data-cupo-enero="abierto" hidden>
+ <div class="resumen">
+  <h2 class="sello">Estudiantes</h2>
+  <p class="plan-nombre"></p>
+  <p class="incluye">Rutina y alimentación en la app. Revisión mensual y dudas en grupo.</p>
+  <p class="anual" hidden>Incluye una videollamada 1 a 1 al mes.</p>
+  <p class="requisito" id="verificacion-estudiantes"><strong>Necesitas credencial o constancia vigente.</strong> <span class="dm-estudiante">Después de pagar, mándame «Estudiantes» y tu folio de Clip por <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer">Instagram</a>.</span></p>
+   <details><summary>Cómo enviar tu comprobante</summary><p>Escríbeme por Instagram. Si es tu primer mensaje, espera a que acepte tu solicitud. Mándame la foto por privado. Muestra tu nombre, escuela y vigencia. Tapa tu CURP, matrícula y domicilio.</p></details>
+ </div>
+ <div class="compra">
+  <div class="km-inicio" data-preventa hidden>
+   <label for="inicio-estudiantes">¿Cuándo quieres empezar?</label>
+   <select id="inicio-estudiantes" aria-describedby="ayuda-estudiantes" autocomplete="off" required>
+    <option value="" disabled>Elige tu inicio</option>
+    <option value="ahora">En 48 horas</option>
+    <optgroup label="Preventa · Enero de 2027"></optgroup>
+   </select>
+   <div id="ayuda-estudiantes" aria-live="polite">
+    <p class="km-opcion">Puedes elegir cualquier día de enero de 2027.</p>
+    <div class="km-ayuda" hidden>
+     <p>Paga el total a más tardar el 31 de diciembre de 2026 (hora de Monterrey). Tu plan cuenta desde la fecha elegida.</p>
+     <p><strong>Después de pagar</strong>, confirma por <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer">Instagram</a> tu plan, duración, fecha y folio de Clip.</p>
     </div>
-    <noscript><p class="pago">Los botones de pago son para el inicio habitual. Si quieres otra fecha, consulta la disponibilidad <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> antes de pagar.</p></noscript>
-
-    <div class="dos-planes">
-      <article class="plan-c" id="estudiantes" data-cupo-enero="abierto">
-        <span class="sello">Estudiantes</span>
-        <h3 class="plan-nombre">Para quien estudia</h3>
-        <ul class="puntos">
-          <li>Entreno y comida hechos para ti</li>
-          <li><b>1 revisión al mes</b> con sus ajustes</li>
-          <li>Dudas en grupo</li>
-        </ul>
-        <p class="pago" id="verificacion-estudiantes"><strong>Antes de pagar:</strong> este plan es solo para estudiantes con credencial o constancia vigente. Estudiantes tiene un cupo total de 20 personas entre las opciones de 3, 6 y 12 meses.</p>
-        <p class="pago"><strong>Después de pagar:</strong> <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener"><strong><u>escríbeme por Instagram (@el.freddca)</u></strong></a> con la palabra «Estudiantes» y el folio de tu recibo de Clip. Si es tu primer mensaje, espera a que acepte tu solicitud. Luego mándame por privado una foto de tu credencial o constancia. Deja visibles tu nombre, escuela y vigencia. Tapa tu CURP, matrícula y domicilio.</p>
-        <div class="km-inicio" data-preventa hidden>
-          <label for="inicio-estudiantes">¿Cuándo quieres empezar?</label>
-          <select id="inicio-estudiantes" aria-describedby="ayuda-estudiantes" autocomplete="off" required>
-            <option value="" disabled>Elige tu inicio</option>
-            <option value="ahora">Inicio habitual (48 h)</option>
-            <optgroup label="Preventa · Enero de 2027"></optgroup>
-          </select>
-          <div id="ayuda-estudiantes" aria-live="polite">
-            <p class="km-ayuda">En preventa pagas hoy el total y tu plan cuenta desde el día de enero que elijas. La fecha solo se muestra aquí. <strong>Confírmala por DM tras pagar.</strong> Mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> tu plan, duración, fecha y folio de Clip.</p>
-            <p class="km-espera" hidden><strong>Se agotó la preventa de Estudiantes.</strong> Para la lista de espera, escríbeme «ENERO Estudiantes» <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a>. No necesitas pagar.</p>
-          </div>
-        </div>
-        <ul class="tarifas">
-          <li class="tarifa">
-            <div class="t-nombre"><h4>3 meses</h4><span class="fila">Equivale a $633 al mes</span></div>
+    <p class="km-espera" hidden>Se agotó la preventa de Estudiantes. Para entrar a la lista de espera sin pagar, escríbeme «ENERO Estudiantes» <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer">por Instagram</a>.</p>
+   </div>
+  </div>
+  <p class="pago habitual" hidden>Tu plan estará en la app en 48 horas.</p>
+  <p class="pago metodo">Tarjeta de débito o crédito.</p>
+  <ul class="tarifas"><li class="tarifa" data-plazo="3 meses">
+            <div class="t-nombre"><h4>Total</h4><span class="fila">Equivale a $633 al mes</span></div>
             <div class="t-precio"><span class="monto">$1,899 <small>MXN</small></span></div>
             <a class="btn btn-claro" href="https://pago.clip.mx/v3/9205b8d7-187d-4043-97fa-f0623cecc283" target="_blank" rel="noopener" data-km-plan="Estudiantes · 3 meses" aria-label="Pagar Estudiantes, 3 meses, con Clip en otra pestaña">Pagar</a>
-            <p class="km-recibo" hidden>Al terminar el pago, confirma tu inicio por DM. Mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> <strong></strong> y tu folio de Clip.</p>
+            <p class="km-recibo" hidden>Confirma <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram</u></a> <strong></strong> y tu folio de Clip.</p>
             <button class="btn km-elegir" type="button" hidden>Elegir inicio</button>
           </li>
-          <li class="tarifa recomendada">
-            <div class="t-nombre"><h4>6 meses</h4><span class="fila">Equivale a $533 al mes</span></div>
+<li class="tarifa recomendada" data-plazo="6 meses">
+            <div class="t-nombre"><h4>Total</h4><span class="fila">Equivale a $533 al mes</span></div>
             <div class="t-precio"><span class="monto">$3,199 <small>MXN</small></span></div>
             <a class="btn btn-claro" href="https://pago.clip.mx/v3/2609baa6-5af3-436c-9dab-bfbc77cc7f8f" target="_blank" rel="noopener" data-km-plan="Estudiantes · 6 meses" aria-label="Pagar Estudiantes, 6 meses, con Clip en otra pestaña">Pagar</a>
-            <p class="km-recibo" hidden>Al terminar el pago, confirma tu inicio por DM. Mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> <strong></strong> y tu folio de Clip.</p>
+            <p class="km-recibo" hidden>Confirma <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram</u></a> <strong></strong> y tu folio de Clip.</p>
             <button class="btn km-elegir" type="button" hidden>Elegir inicio</button>
           </li>
-          <li class="tarifa" id="estudiantes-12-meses">
+<li class="tarifa" id="estudiantes-12-meses" data-plazo="12 meses">
             <div class="t-nombre">
-              <h4>Estudiantes · 12 meses</h4>
+              <h4>Total</h4>
               <span class="fila">Equivale a $458 al mes</span>
-              <p class="t-beneficio">Una videollamada 1 a 1 al mes.</p>
-              <p class="t-beneficio requisito-directo">Necesitas <a href="#verificacion-estudiantes"><u>credencial o constancia vigente</u></a>.</p>
+
             </div>
             <div class="t-precio"><span class="monto">$5,499 <small>MXN</small></span></div>
             <a class="btn btn-claro" href="https://pago.clip.mx/v3/9e113427-b2ca-4695-ac2b-eaed947fd93b" target="_blank" rel="noopener" data-km-plan="Estudiantes · 12 meses" aria-label="Pagar Estudiantes, 12 meses, con Clip en otra pestaña">Pagar</a>
-            <p class="km-recibo" hidden>Al terminar el pago, confirma tu inicio por DM. Mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> <strong></strong> y tu folio de Clip.</p>
+            <p class="km-recibo" hidden>Confirma <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram</u></a> <strong></strong> y tu folio de Clip.</p>
             <button class="btn km-elegir" type="button" hidden>Elegir inicio</button>
-          </li>
-        </ul>
-        <p class="pago">Con el inicio habitual, tienes tu plan en la app en las 48 h siguientes al pago.</p>
-      </article>
+          </li></ul>
+ </div>
+</article>
 
-      <article class="plan-c recomendado" id="pro" data-cupo-enero="abierto">
-        <span class="sello">Pro</span>
-        <h3 class="plan-nombre">Atención 1 a 1</h3>
-        <ul class="puntos">
-          <li>Entreno y comida hechos para ti</li>
-          <li><b>Revisión cada semana</b> y los ajustes que pida tu progreso</li>
-          <li>Dudas directo conmigo por Telegram</li>
-        </ul>
-        <div class="km-inicio" data-preventa hidden>
-          <p style="margin-bottom:12px"><strong>Pro tiene un cupo total de 10 personas</strong> entre las cuatro duraciones.</p>
-          <label for="inicio-pro">¿Cuándo quieres empezar?</label>
-          <select id="inicio-pro" aria-describedby="ayuda-pro" autocomplete="off" required>
-            <option value="" disabled>Elige tu inicio</option>
-            <option value="ahora">Inicio habitual (48 h)</option>
-            <optgroup label="Preventa · Enero de 2027"></optgroup>
-          </select>
-          <div id="ayuda-pro" aria-live="polite">
-            <p class="km-ayuda">En preventa pagas hoy el total y tu plan cuenta desde el día de enero que elijas. La fecha solo se muestra aquí. <strong>Confírmala por DM tras pagar.</strong> Mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> tu plan, duración, fecha y folio de Clip.</p>
-            <p class="km-espera" hidden><strong>Se agotó la preventa de Pro.</strong> Para la lista de espera, escríbeme «ENERO Pro» <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a>. No necesitas pagar.</p>
-          </div>
-        </div>
-        <ul class="tarifas">
-          <li class="tarifa">
-            <div class="t-nombre"><h4>1 mes</h4></div>
+<article class="plan-c" id="pro" data-cupo-enero="abierto" hidden>
+ <div class="resumen">
+  <h2 class="sello">Pro</h2>
+  <p class="plan-nombre"></p>
+  <p class="incluye">Rutina y alimentación en la app. Revisión semanal y dudas conmigo por Telegram.</p>
+  <p class="anual" hidden>Incluye una videollamada 1 a 1 al mes.</p>
+  <p class="requisito"><strong>Registra tus datos y haz al menos 3 check-ins al mes.</strong> Si no cumples, tu plan puede darse de baja sin reembolso.</p>
+ </div>
+ <div class="compra">
+  <div class="km-inicio" data-preventa hidden>
+   <label for="inicio-pro">¿Cuándo quieres empezar?</label>
+   <select id="inicio-pro" aria-describedby="ayuda-pro" autocomplete="off" required>
+    <option value="" disabled>Elige tu inicio</option>
+    <option value="ahora">En 48 horas</option>
+    <optgroup label="Preventa · Enero de 2027"></optgroup>
+   </select>
+   <div id="ayuda-pro" aria-live="polite">
+    <p class="km-opcion">Puedes elegir cualquier día de enero de 2027.</p>
+    <div class="km-ayuda" hidden>
+     <p>Paga el total a más tardar el 31 de diciembre de 2026 (hora de Monterrey). Tu plan cuenta desde la fecha elegida.</p>
+     <p><strong>Después de pagar</strong>, confirma por <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer">Instagram</a> tu plan, duración, fecha y folio de Clip.</p>
+    </div>
+    <p class="km-espera" hidden>Se agotó la preventa de Pro. Para entrar a la lista de espera sin pagar, escríbeme «ENERO Pro» <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer">por Instagram</a>.</p>
+   </div>
+  </div>
+  <p class="pago habitual" hidden>Tu plan estará en la app en 48 horas.</p>
+  <p class="pago metodo">Débito o crédito. Meses sin intereses con tarjetas participantes.</p>
+  <ul class="tarifas"><li class="tarifa" data-plazo="1 mes">
+            <div class="t-nombre"><h4>Total</h4></div>
             <div class="t-precio"><span class="monto">$1,199 <small>MXN</small></span></div>
             <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/24553b61-e7d2-4e30-814f-9fb173fac1e4" target="_blank" rel="noopener" data-plan="1 mes" data-price="1199" data-km-plan="Pro · 1 mes" aria-label="Pagar Pro, 1 mes, con Clip en otra pestaña">Pagar</a>
-            <p class="km-recibo" hidden>Al terminar el pago, confirma tu inicio por DM. Mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> <strong></strong> y tu folio de Clip.</p>
+            <p class="km-recibo" hidden>Confirma <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram</u></a> <strong></strong> y tu folio de Clip.</p>
             <button class="btn km-elegir" type="button" hidden>Elegir inicio</button>
           </li>
-          <li class="tarifa">
-            <div class="t-nombre"><h4>3 meses</h4><span class="fila">Ahorras 17%</span></div>
+<li class="tarifa" data-plazo="3 meses">
+            <div class="t-nombre"><h4>Total</h4><span class="fila">Ahorras 17%</span></div>
             <div class="t-precio"><span class="monto">$2,999 <small>MXN</small></span></div>
             <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/e52eb42e-6fb8-42f2-94c9-79c9cb21abdc" target="_blank" rel="noopener" data-plan="3 meses" data-price="2999" data-km-plan="Pro · 3 meses" aria-label="Pagar Pro, 3 meses, con Clip en otra pestaña">Pagar</a>
-            <p class="km-recibo" hidden>Al terminar el pago, confirma tu inicio por DM. Mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> <strong></strong> y tu folio de Clip.</p>
+            <p class="km-recibo" hidden>Confirma <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram</u></a> <strong></strong> y tu folio de Clip.</p>
             <button class="btn km-elegir" type="button" hidden>Elegir inicio</button>
           </li>
-          <li class="tarifa recomendada">
-            <div class="t-nombre"><h4>6 meses</h4><span class="fila">Recomendado · Ahorras 31%</span></div>
+<li class="tarifa recomendada" data-plazo="6 meses">
+            <div class="t-nombre"><h4>Total</h4><span class="fila">Ahorras 31%</span></div>
             <div class="t-precio"><span class="monto">$4,999 <small>MXN</small></span></div>
             <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/60203e0d-c806-42c9-bb7e-191015b90825" target="_blank" rel="noopener" data-plan="6 meses" data-price="4999" data-km-plan="Pro · 6 meses" aria-label="Pagar Pro, 6 meses, con Clip en otra pestaña">Pagar</a>
-            <p class="km-recibo" hidden>Al terminar el pago, confirma tu inicio por DM. Mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> <strong></strong> y tu folio de Clip.</p>
+            <p class="km-recibo" hidden>Confirma <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram</u></a> <strong></strong> y tu folio de Clip.</p>
             <button class="btn km-elegir" type="button" hidden>Elegir inicio</button>
           </li>
-          <li class="tarifa">
-            <div class="t-nombre"><h4>12 meses</h4><span class="fila">Ahorras 37%</span><p class="t-beneficio">Incluye una videollamada 1 a 1 al mes.</p></div>
+<li class="tarifa" data-plazo="12 meses">
+            <div class="t-nombre"><h4>Total</h4><span class="fila">Ahorras 37%</span></div>
             <div class="t-precio"><span class="monto">$8,999 <small>MXN</small></span></div>
             <a class="btn btn-claro pp-pay" href="https://pago.clip.mx/v3/0ee79e9c-ca3a-4ab2-bb9c-e1c49641d6e9" target="_blank" rel="noopener" data-plan="12 meses" data-price="8999" data-km-plan="Pro · 12 meses" aria-label="Pagar Pro, 12 meses, con Clip en otra pestaña">Pagar</a>
-            <p class="km-recibo" hidden>Al terminar el pago, confirma tu inicio por DM. Mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> <strong></strong> y tu folio de Clip.</p>
+            <p class="km-recibo" hidden>Confirma <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram</u></a> <strong></strong> y tu folio de Clip.</p>
             <button class="btn km-elegir" type="button" hidden>Elegir inicio</button>
-          </li>
-        </ul>
-        <p class="pago">Pago seguro con Clip, con tarjeta de débito o crédito y <strong>meses sin intereses</strong> con tarjetas participantes. Con el inicio habitual, empiezas en 48 h.</p>
-        <p class="pago"><strong>Compromiso:</strong> si no cumples mínimo 3 check-ins al mes y el registro de tus datos, se puede dar de baja tu plan sin reembolso.</p>
-      </article>
-    </div>
+          </li></ul>
+ </div>
+</article>
 
-    <ol class="pasos-cortos">
-      <li><b>1</b> Eliges tu plan</li>
-      <li><b>2</b> Pagas y sigues los pasos de tu plan</li>
-      <li><b>3</b> Recibes tu plan en Kurogane Method App</li>
-    </ol>
   </div>
+ </div>
 </section>
 
-<section class="seccion" id="protocolos">
-  <div class="contenedor">
-    <p class="fila"><b>05</b> — Por tu cuenta</p>
-    <h2>Protocolos <b>en PDF</b></h2>
-    <p class="entrada">Un programa de 12 semanas, el mismo para todos, por un pago único.</p>
-    <div class="protos">
-      <a class="proto hombres" href="protocolo/#hombres">
-        <span class="etq">Hombres</span>
-        <img src="img/protocolo_libro-900.webp" alt="Protocolo Hombres en PDF" width="900" height="557" loading="lazy">
-        <h3>Protocolo Hombres · Hipertrofia</h3>
-        <span class="fila">6 días · 31 ejercicios · 44 páginas</span>
-        <span class="monto" data-enero="$498 <small>MXN</small>"><s>$498</s> $399 <small>MXN</small></span>
-        <span class="ver">Ver protocolo →</span>
-      </a>
-      <a class="proto mujeres" href="protocolo/#mujeres">
-        <span class="etq">Mujeres</span>
-        <img src="img/protocolo_mujeres_libro-900.webp" alt="Protocolo Mujeres en PDF" width="900" height="557" loading="lazy">
-        <h3>Protocolo Mujeres · Glúteo y pierna</h3>
-        <span class="fila">5 días · 19 ejercicios · 36 páginas</span>
-        <span class="monto" data-enero="$498 <small>MXN</small>"><s>$498</s> $399 <small>MXN</small></span>
-        <span class="ver">Ver protocolo →</span>
-      </a>
-    </div>
-  </div>
-</section>
-
+<section class="seccion" id="resultados"><div class="contenedor">
+  <h2>Mis <b>asesorados<span class="punto">.</span></b></h2>
+  <div class="galeria" role="region" aria-label="Comparativas de los asesorados" tabindex="0"><figure><div class="comparativa"><img src="/img/prep_competition.jpg" width="874" height="1280" loading="lazy" alt="Antes y después de una preparación: 72 kg en enero y 66.8 kg en mayo"></div><figcaption><h3>Preparación para competir</h3><p>72 kg en enero → 66.8 kg en mayo</p></figcaption></figure><figure><div class="comparativa"><img src="/img/testi_doublebicep.jpg" width="1087" height="846" loading="lazy" alt="Antes y después de un asesorado: crecimiento muscular"></div><figcaption><h3>Antes de competir</h3><p>La foto de la derecha es la de enero, con 72 kg.</p></figcaption></figure><figure><div class="comparativa"><img src="/img/testi_volumen.jpg" width="1171" height="1033" loading="lazy" alt="Antes y después de un asesorado: ganancia muscular"></div><figcaption><h3>Ganancia muscular</h3><p>Más volumen en hombros y brazos.</p></figcaption></figure><figure><div class="comparativa"><img src="/img/testi_cambio.jpg" width="1155" height="683" loading="lazy" alt="Antes y después de un asesorado: más músculo y menos grasa"></div><figcaption><h3>Recomposición</h3><p>Hombros más marcados y cintura más estrecha.</p></figcaption></figure><figure><div class="comparativa"><img src="/img/testi_side.jpg" width="1206" height="841" loading="lazy" alt="Antes y después de un asesorado: definición"></div><figcaption><h3>Definición</h3><p>Se distinguen más el abdomen y los oblicuos.</p></figcaption></figure><figure><div class="comparativa"><img src="/img/testi_vshape.jpg" width="800" height="700" loading="lazy" alt="Antes y después de un asesorado: recomposición"></div><figcaption><h3>Espalda y cintura</h3><p>Se acentúa la forma de V de la espalda.</p></figcaption></figure><figure><div class="comparativa"><img src="/img/testi_woman.jpg" width="1097" height="701" loading="lazy" alt="Antes y después de una asesorada: transformación femenina"></div><figcaption><h3>Piernas y cintura</h3><p>Mayor definición en los cuádriceps.</p></figcaption></figure></div>
+  <div class="control-fotos"><button aria-label="Comparativa anterior">←</button><span aria-live="polite">1 / 7</span><button aria-label="Siguiente comparativa">→</button></div></div></section>
+<section class="seccion" id="coach"><div class="contenedor coach"><div class="rodaje">
+  <video loop muted playsinline preload="metadata" poster="/img/remo.webp" src="/video/remo.mp4" width="864" height="1080" aria-label="Freddy entrenando en el gimnasio, video sin sonido"></video>
+  <button class="control-video" aria-label="Reproducir video"></button></div>
+   <div><h2>Freddy <b>Carreño</b></h2>
+    <p class="bio">Soy culturista y coach. Yo reviso tus avances y ajusto tu plan.</p>
+    <details><summary>Mis certificaciones</summary><ul class="certs-cortas">
+        <li>Nutrición Fitness y Deportiva · IIAF</li>
+        <li>Programación para la Hipertrofia · APEKS</li>
+        <li>Intensificación de Glúteo</li>
+      </ul></details><figure class="cambio">
+      <img src="/img/freddy_antes_despues.jpg" width="1172" height="1090" loading="lazy" alt="Freddy Carreño antes y después, en la misma pose de pecho de lado">
+      <figcaption class="fila">Mi antes y después</figcaption>
+    </figure></div></div></section>
+<section class="seccion" id="protocolos"><div class="contenedor">
+ <h2>Protocolos <b>en PDF<span class="punto">.</span></b></h2>
+ <p class="entrada">12 semanas por tu cuenta. Pago único de <strong data-enero="$498 MXN">$399 MXN</strong> por protocolo.</p>
+ <div class="protos"><a class="proto hombres" href="/protocolo/#hombres">
+    <img src="/img/hipertrofia-miniatura.webp" alt="" width="840" height="1044" loading="lazy"><h3>Hombres <span aria-hidden="true">↗</span></h3>
+    <span class="fila">Hipertrofia · 6 días</span></a><a class="proto mujeres" href="/protocolo/#mujeres">
+    <img src="/img/gluteo-pierna-miniatura.webp" alt="" width="840" height="1044" loading="lazy"><h3>Mujeres <span aria-hidden="true">↗</span></h3>
+    <span class="fila">Glúteo y pierna · 5 días</span></a></div></div></section>
 <section class="seccion" id="faq">
-  <div class="contenedor">
-    <p class="fila"><b>06</b> — Preguntas</p>
-    <h2>Preguntas <b>frecuentes</b></h2>
-    <div class="faq">
-      <details>
-        <summary>¿Necesito experiencia previa?</summary>
-        <p>No. Tu plan se arma según tu nivel, tu horario y el equipo que tienes en tu gym.</p>
-      </details>
-      <details>
-        <summary>¿Cómo empiezo?</summary>
-        <p data-preventa hidden><strong>Preventa de enero de 2027.</strong> Elige en <a href="#planes"><u>Planes</u></a> el día que prefieras del 1 al 31 de enero. Paga el paquete completo a más tardar el 31 de diciembre de 2026 (hora de Monterrey). Después, mándame <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram a @el.freddca</u></a> tu plan, duración, fecha de inicio y folio de Clip. Tu vigencia comienza el día que elegiste. Para Estudiantes también necesito tu comprobante vigente.</p>
-        <p><strong>Inicio habitual.</strong> En Pro pagas y en 48 h tienes tu plan en la app. En Estudiantes pagas sin agendar y <a href="#verificacion-estudiantes"><u>me mandas tu comprobante de estudiante por Instagram</u></a> para verificarlo.</p>
-      </details>
-      <details>
-        <summary>¿Qué comprobante necesito para Estudiantes?</summary>
-        <p>Tu credencial vigente o la constancia de inscripción de tu ciclo actual, con tu nombre y tu escuela. Tapa tu CURP, tu matrícula y tu domicilio; lo reviso y lo borro.</p>
-      </details>
-      <details>
-        <summary>¿Cómo puedo pagar?</summary>
-        <p>El coaching se paga con tarjeta de débito o crédito por Clip. En Pro también hay meses sin intereses. Para los protocolos puedes usar Mercado Pago o transferir por SPEI directo a BBVA. <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>Pídeme los datos por Instagram</u></a> y dime si quieres el de Hombres o el de Mujeres.</p>
-      </details>
-    </div>
+ <div class="contenedor">
+  <h2>Preguntas <b>frecuentes<span class="punto">.</span></b></h2>
+  <div class="faq">
+   <details>
+    <summary>¿Puedo empezar de cero?</summary>
+    <p>Sí. Adapto la rutina a tu nivel, tus horarios y el equipo de tu gym.</p>
+   </details>
+   <details>
+    <summary>¿Cuándo empiezo?</summary>
+    <p>A las 48 horas de pagar. Si elegiste Estudiantes, <a href="#verificacion-estudiantes"><u>mándame tu comprobante</u></a> por Instagram.</p>
+    <p data-preventa hidden>¿Prefieres enero? <a href="#planes"><u>Elige tu fecha</u></a>, paga el total a más tardar el 31 de diciembre de 2026 (hora de Monterrey) y confirma por Instagram tu plan, duración, fecha y folio de Clip. Tu plan cuenta desde el día elegido. El cupo total es de 20 personas en Estudiantes y 10 en Pro.</p>
+   </details>
+   <details>
+    <summary>¿Cómo compruebo que estudio?</summary>
+    <p>Mándame tu credencial o constancia vigente por Instagram. Deja visibles tu nombre, escuela y vigencia. Tapa tu CURP, matrícula y domicilio. La reviso y la borro.</p>
+   </details>
+   <details>
+    <summary>¿Cómo pago?</summary>
+    <p><strong>Asesoría.</strong> Tarjeta de débito o crédito en Clip. Pro ofrece meses sin intereses con tarjetas participantes.</p>
+    <p><strong>Protocolos.</strong> Mercado Pago en Payhip o transferencia directa a BBVA. Para transferir, escribe «SPEI Hombres» o «SPEI Mujeres» <a href="https://ig.me/m/el.freddca" target="_blank" rel="noopener noreferrer"><u>por Instagram</u></a>.</p>
+   </details>
   </div>
-</section>
-
-<section class="seccion">
-  <div class="contenedor cierre">
-    <div>
-      <h2>Tu última <b>transformación física<span class="punto">.</span></b></h2>
-      <p class="entrada">Sudar no es progresar.</p>
-      <div class="acciones">
-        <a class="btn btn-claro" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3jCahuGgfph31205Tt-wlHNhJ_hXhgsWSqUfywuQsQ-OV245SOcjatlbE25cGzwJ3UJIjXC3_P" target="_blank" rel="noopener">Agenda tu videollamada</a>
-        <a class="enlace" href="#planes">Ver planes</a>
-      </div>
-    </div>
+  <div class="cierre" id="cierre">
+   <a class="btn btn-claro" href="#planes">Ver planes y precios</a>
+   <a class="enlace" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3jCahuGgfph31205Tt-wlHNhJ_hXhgsWSqUfywuQsQ-OV245SOcjatlbE25cGzwJ3UJIjXC3_P" target="_blank" rel="noopener noreferrer">Agendar videollamada</a>
   </div>
+ </div>
 </section>
-
 </main>
 
 <footer class="pie">
   <div>
-    <a class="marca" href="#inicio"><img src="img/logo.webp" alt="" width="34" height="34"><span>KUROGANE <b>METHOD</b></span></a>
-    <p style="margin-top:14px">© 2026 KUROGANE METHOD by Freddy Carreño. Todos los derechos reservados.</p>
+    <a class="marca" href="#inicio"><img src="/img/logo.webp" alt="" width="34" height="34"><span>KUROGANE <b>METHOD</b></span></a>
+    <p style="margin-top:14px">© 2026 Freddy Carreño</p>
   </div>
   <ul>
     <li><a class="enlace" href="https://www.instagram.com/el.freddca/" target="_blank" rel="noopener">Instagram</a></li>
@@ -695,8 +819,31 @@ const alBajar = () => nb.classList.toggle('scrolled', window.scrollY > 24);
 window.addEventListener('scroll', alBajar, { passive: true });
 alBajar();
 
-// Desde el 1 de enero (hora del centro de México) el protocolo queda en $498, igual que en Payhip
-if (Date.now() >= Date.parse('2027-01-01T00:00:00-06:00')) { document.querySelectorAll('[data-enero]').forEach(e => { e.innerHTML = e.dataset.enero; }); document.querySelectorAll('.franja b').forEach(e => { e.textContent = '$498 MXN'; }); }
+(() => {
+  const fin = Date.parse('2027-01-01T00:00:00-06:00');
+  let timer;
+  function actualizar() {
+    clearTimeout(timer);
+    const falta = fin - Date.now();
+    if (falta>0) {
+      timer=setTimeout(actualizar, Math.min(falta,2147483647));
+      return;
+    }
+    document.querySelectorAll('[data-enero]').forEach(e=>{
+      if(e.dataset.enero)e.innerHTML=e.dataset.enero;
+      else e.remove();
+    });
+    const franja = document.querySelector('.franja');
+    if (franja) {
+      franja.querySelectorAll('b').forEach(e=>e.textContent='$498 MXN');
+      franja.setAttribute('aria-label','Protocolos en PDF para hombres y mujeres, $498 MXN. Ver');
+    }
+
+  }
+  actualizar();
+  window.addEventListener('pageshow',actualizar);
+  document.addEventListener('visibilitychange',actualizar);
+})();
 
 // Analytics: inicio de pago
 document.querySelectorAll('.pp-pay').forEach(a => a.addEventListener('click', () => {
@@ -740,16 +887,20 @@ document.querySelectorAll('.pp-pay').forEach(a => a.addEventListener('click', ()
     planes.forEach(plan => {
       plan.querySelector('optgroup').disabled = agotado(plan);
       const espera = agotado(plan) && fecha !== 'ahora';
-      plan.querySelector('.km-ayuda').hidden = espera;
+      plan.querySelector('.km-ayuda').hidden = espera || !reserva;
+      plan.querySelector('.km-opcion').hidden = espera || !!fecha;
+      const instruccion = plan.querySelector('.dm-estudiante');
+      if (instruccion) instruccion.hidden = espera || !!reserva;
+      plan.querySelector('.habitual').hidden = Date.now() < cierre;
       plan.querySelector('.km-espera').hidden = !espera;
       plan.querySelector('.tarifas').hidden = espera;
-      plan.querySelectorAll('p.pago:not(#verificacion-estudiantes)').forEach(p => { p.hidden = espera; });
+      plan.querySelector('.metodo').hidden = espera;
       plan.querySelectorAll('[data-km-plan]').forEach(a => {
         a.hidden = !fecha || espera;
         const aviso = a.nextElementSibling;
         if (cambia || !reserva || espera) aviso.hidden = true;
         aviso.nextElementSibling.hidden = !!fecha || espera;
-        const accion = reserva ? 'Pagar · Inicio ' + dia + ' ene' : 'Pagar';
+        const accion = reserva ? 'Pagar · Inicio ' + dia + ' ene' : 'Pagar con Clip';
         a.textContent = accion;
         a.setAttribute('aria-label', accion + ', ' + a.dataset.kmPlan + ', con Clip en otra pestaña');
       });
@@ -758,7 +909,7 @@ document.querySelectorAll('.pp-pay').forEach(a => a.addEventListener('click', ()
   function vigencia() {
     clearTimeout(timer);
     const ms = cierre - Date.now();
-    promo.forEach(n => { n.hidden = ms <= 0; });
+    promo.forEach(n => { n.hidden = ms <= 0 || (n.id === 'preventa-enero' && !enero); });
     if (ms <= 0) elegir('ahora');
     else timer = setTimeout(vigencia, Math.min(ms, 2147483647));
   }
@@ -799,8 +950,198 @@ document.querySelectorAll('.pp-pay').forEach(a => a.addEventListener('click', ()
   document.addEventListener('visibilitychange', vigencia);
   vigencia();
   consultarCupos();
-})();
-</script>
+})();</script>
 <script src="/carrito.js"></script>
-</body>
+<script>(() => {
+ const one=(s,n=document)=>n.querySelector(s), all=(s,n=document)=>[...n.querySelectorAll(s)];
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const top=document.documentElement;
+ const ir=(e,instant=false)=>e.id==="inicio"?window.scrollTo({top:0,behavior:reduce.matches?"instant":"smooth"}):e.scrollIntoView({behavior:instant||reduce.matches?'instant':'smooth',block:'start'});
+  const menu=one('.abrir-menu'), nav=one('#navbar');
+ function cambiarMenu(abierto){
+   menu.setAttribute('aria-expanded',String(abierto));
+   nav.classList.toggle('abierto',abierto);
+ }
+ menu.onclick=()=>cambiarMenu(!nav.classList.contains('abierto'));
+ document.addEventListener('click',e=>{
+   if(!menu.contains(e.target))cambiarMenu(false);
+ },true);
+ document.addEventListener('focusin',e=>{if(!nav.contains(e.target))cambiarMenu(false)});
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&nav.classList.contains('abierto')){cambiarMenu(false);menu.focus()}
+ });
+ matchMedia('(min-width:900px)').addEventListener('change',()=>cambiarMenu(false));
+
+ const barra=one('.franja'), cb=one('.control-cinta');
+ cb.addEventListener('click',()=>{
+   const parar=barra.classList.toggle('quieta');
+   cb.setAttribute('aria-label',parar?'Reanudar anuncio':'Pausar anuncio');
+   cb.setAttribute('aria-pressed',parar);
+ });
+ function entrar(n){
+   if(!reduce.matches)n.animate([{opacity:.28,transform:'translateY(13px)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.16,.76,.33,1)'});
+ }
+ const encuentro=new IntersectionObserver(items=>items.forEach(item=>{
+   if(item.isIntersecting){entrar(item.target);encuentro.unobserve(item.target)}
+ }),{rootMargin:'0px 0px -6% 0px'});
+ all('.muestra header,.lienzo,.uso,#planes h2,#caminos,.galeria,#coach .rodaje,.cambio,.proto,.cierre').forEach(e=>encuentro.observe(e));
+ // El recorte y la silueta de portada avanzan juntos, el título queda detrás.
+ let pendiente=false;
+ function situarFoto(){
+   pendiente=false;
+   const y=Math.min(1,Math.max(0,scrollY/one('#inicio').offsetHeight));
+   top.style.setProperty('--recorrido',reduce.matches?'0px':(y*Math.min(innerWidth*.083,74))+'px');
+ }
+ window.addEventListener('scroll',()=>{if(!pendiente){pendiente=true;requestAnimationFrame(situarFoto)}},{passive:true});
+ // Se mantienen las mismas ventanas de la historia y las tres capturas íntegras.
+ const tabs=all('.funciones button'), pantallas=all('.ventana img'), descripciones=all('#detalle-app p');
+ const zoom=one('.acercar'), visor=one('dialog.pantalla');
+ let paso=0;
+ function cambiar(i){
+   paso=i;
+   tabs.forEach((tab,j)=>{
+     tab.setAttribute('aria-pressed',j===i);
+     pantallas[j].classList.toggle('activa',j===i);
+     pantallas[j].setAttribute('aria-hidden',j!==i);
+     descripciones[j].hidden=j!==i;
+   });
+   zoom.setAttribute('aria-label','Ampliar la captura de '+tabs[i].textContent.toLowerCase());
+   entrar(descripciones[i]);
+ }
+ tabs.forEach((t,i)=>t.onclick=()=>cambiar(i));
+ cambiar(0);
+ zoom.onclick=()=>{
+   const img=one('img',visor);
+   img.alt=pantallas[paso].alt;
+   img.src=pantallas[paso].src;
+   visor.showModal();
+ };
+ one('button',visor).onclick=()=>visor.close();
+ visor.onclick=e=>{if(e.target===visor)visor.close()};
+ function deslizar(n,fn){
+   let x,y;
+   n.addEventListener('touchstart',e=>{
+     x=e.touches[0].clientX;y=e.touches[0].clientY;
+   },{passive:true});
+   n.addEventListener('touchend',e=>{
+     const dx=x-e.changedTouches[0].clientX,dy=y-e.changedTouches[0].clientY;
+     if(Math.abs(dx)>Math.max(36,Math.abs(dy)*1.4))fn(Math.sign(dx));
+   },{passive:true});
+ }
+ deslizar(zoom,d=>cambiar((paso+d+tabs.length)%tabs.length));
+ // El importe de cada columna procede de la misma tarifa que verá al elegir.
+ const seccion=one('#planes'), resumen=one('#caminos'), zona=one('#contratar');
+ const botones=all('[data-meses]'), opciones=all('.ofertas a'), apartados=all('#contratar .plan-c');
+ const plazo=m=>m===1?'1 mes':m+' meses';
+ const precio=(n,m)=>all('.tarifa',n).find(t=>one('[data-km-plan]',t).dataset.kmPlan.endsWith(' · '+plazo(m)));
+ let duracion=3;
+ function comparar(m){
+   duracion=m;
+   zona.hidden=true;
+   resumen.hidden=false;
+   botones.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.meses===m));
+   one('.minimo').hidden=m!==1;
+   one('.disponible').hidden=m===1;
+   one('.notas').hidden=m===1;
+   one('.detalle-anual').hidden=m!==12;
+   const valores=apartados.map((n,i)=>{
+     const t=precio(n,m), nombre=one('.sello',n).textContent;
+     const monto=t?one('.monto',t).firstChild.data.trim():'';
+     all('.total span')[i].textContent=monto;
+     opciones[i].setAttribute('aria-label','Elegir '+nombre+' por '+plazo(m)+', '+monto+' MXN');
+     return monto?nombre+' '+monto+' MXN':'Estudiantes desde 3 meses';
+   });
+   one('.lectura').textContent=plazo(m)+'. '+valores.join('. ')+'.';
+ }
+ botones.forEach(b=>b.onclick=()=>comparar(+b.dataset.meses));
+ const enfocarPlazo=()=>botones.find(b=>+b.dataset.meses===duracion).focus({preventScroll:true});
+ one('.minimo button').onclick=()=>{comparar(3);enfocarPlazo()};
+ comparar(3);
+ function elegir(n,m){
+   if(!precio(n,m))m=3;
+   duracion=m;
+   resumen.hidden=true;
+   zona.hidden=false;
+   apartados.forEach(el=>{
+     el.hidden=n!==el;
+     if(el!==n)return;
+     const t=precio(n,m);
+     all('.tarifa',n).forEach(fila=>fila.hidden=fila!==t);
+     one('.anual',n).hidden=m!==12;
+     one('.plan-nombre',n).textContent=plazo(m);
+   });
+   if(navigator.userActivation.isActive)zona.focus({preventScroll:true});
+ }
+ function abrir(target){
+   const n=target.closest('.plan-c');
+   if(n)elegir(n,target.id==='estudiantes-12-meses'?12:duracion);
+   else if(target===resumen||target===seccion||target.id==='preventa-enero')comparar(duracion);
+ }
+ function abrirEnlace(){
+   const id=location.hash.slice(1);
+   const destino=document.getElementById(id);
+   if(!destino)return;
+   abrir(destino);
+   const ancla=destino.closest('#planes')?seccion:destino;
+   if(ancla.getClientRects().length)ir(ancla,true);
+ }
+ window.addEventListener('hashchange',abrirEnlace);
+ if(location.hash){
+   abrirEnlace();
+   // El navegador intenta saltar a la fila de precio al terminar de cargar.
+   // Dejar visibles también el nombre, los requisitos y la fecha de inicio.
+   window.addEventListener('pageshow',event=>{
+     if(!event.persisted && document.getElementById(location.hash.slice(1))?.closest('#planes')){
+       ir(seccion,true);
+     }
+   },{once:true});
+ }
+ document.addEventListener('click',ev=>{
+   const a=ev.target.closest('a');
+   if(!a||!a.hash||!a.getAttribute('href').startsWith('#'))return;
+   const destino=document.getElementById(a.hash.slice(1));
+   if(!destino)return;
+   ev.preventDefault();ev.stopPropagation();
+   abrir(destino);
+   if(a.classList.contains('volver'))enfocarPlazo();
+   else if(!destino.closest('.plan-c')){
+     destino.tabIndex=-1;
+     destino.focus({preventScroll:true});
+   }
+   ir(destino.closest('#planes')?seccion:destino);
+ },true);
+
+ // Galería sin avance automático para poder comparar las poses sin prisa.
+ const gal=one('.galeria'), fotos=all('figure',gal), [ant,sig]=all('.control-fotos button');
+ let foto=0;
+ function mostrar(index){
+   foto=(index+fotos.length)%fotos.length;
+   fotos.forEach((f,i)=>{f.hidden=i!==foto});
+   one('.control-fotos span').textContent=(foto+1)+' / '+fotos.length;
+   entrar(fotos[foto]);
+ }
+ ant.onclick=()=>mostrar(foto-1);
+ sig.onclick=()=>mostrar(foto+1);
+ gal.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();mostrar(foto+(e.key==='ArrowLeft'?-1:1))}};
+ deslizar(gal,d=>mostrar(foto+d));
+ mostrar(0);
+ const video=one('video'), cv=one('.control-video');
+ video.muted=true;
+ let enPantalla=false, manual=null;
+ function estado(){
+   cv.classList.toggle('reproduciendo',!video.paused);
+   cv.setAttribute('aria-label',video.paused?'Reproducir video':'Pausar video');
+ }
+ function reproducir(){
+   if((manual??!reduce.matches)&&enPantalla&&!document.hidden)video.play().catch(estado);
+   else video.pause();
+ }
+ const ver=new IntersectionObserver(([e])=>{enPantalla=e.isIntersecting&&e.intersectionRatio>=.12;reproducir()},{threshold:[0,.12]});
+ ver.observe(video);
+ video.onpause=video.onplay=estado;
+ cv.onclick=()=>{manual=video.paused;reproducir()};
+ document.addEventListener('visibilitychange',reproducir);
+ reduce.addEventListener('change',()=>{manual=null;reproducir();situarFoto()});
+})();
+</script></body>
 </html>
